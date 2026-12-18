@@ -266,6 +266,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 .dwait{text-align:center}.dcode{font:900 clamp(44px,10vw,72px)/1 Archivo,sans-serif;letter-spacing:.12em;margin:6px 0 14px}.dlink{font-weight:700;overflow-wrap:anywhere;user-select:all}.dwstat{font-weight:700;margin-top:12px;min-height:1.4em}
 .dafter{text-align:center;margin-top:16px}#du-play .cbtn{touch-action:none;user-select:none;-webkit-user-select:none}#du-play .hud i{font-style:normal;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:36vw}
 @media(max-width:600px){.dgrid{grid-template-columns:minmax(0,1fr)}.dprev{height:170px}.dbtn{font-size:16px}.dbtn small{font-size:11px}}
+.fxlab{display:flex;gap:5px;margin-top:6px;font-size:12px;color:var(--soft);text-align:center}.fxlab span{flex:1 1 0;min-width:0}
 </style>
 </head>
 <body>
@@ -764,7 +765,7 @@ function startCatch(){
   let last=performance.now();
   function loop(now){if(g.done)return;const dt=Math.min(.033,(now-last)/1000);last=now;g.t+=dt;upd(dt);draw();
     const left=Math.max(0,30-g.t);$('#c-time').textContent=left.toFixed(1);
-    if(left<=0){g.done=true;(()=>{const m=g.miss||0,tot=g.score+m;finish('catch',g.score,(g.score>=15?'Seriously fast hands.':g.score>=8?'Not bad. He is still laughing, though.':'He was too quick today.')+` <b>${m} miss${m===1?'':'es'}</b>`+(tot?`, so ${Math.round(100*g.score/tot)}% of your clicks hit him.`:'.'))})();return}
+    if(left<=0){g.done=true;(()=>{const m=g.miss||0,tot=g.score+m;finish('catch',g.score,'<p>'+(g.score>=15?'Seriously fast hands.':g.score>=8?'Not bad. He is still laughing, though.':'He was too quick today.')+` <b>${m} miss${m===1?'':'es'}</b>`+(tot?`, so ${Math.round(100*g.score/tot)}% of your clicks hit him.`:'.')+'</p>'+crowdHTML({key:'catch',score:g.score,rows:[['Catches','in 30 seconds',g.score],['Misses','',m],['Accuracy','',tot?Math.round(100*g.score/tot)+'%':'–']],bins:{n:13,idx:v=>Math.min(12,Math.floor(v/2)),axis:['0','12','24+ catches']},typUnit:'catches',note:'modelled on how long people take to click a target that runs away (about 1.5 to 2.5 seconds each) and on Benno getting faster after every catch.'}))})();return}
     requestAnimationFrame(loop)}
   $('#c-score').textContent='0';$('#c-time').textContent='30.0';requestAnimationFrame(loop);
   if(TEST)window.__dg=g;
@@ -836,6 +837,39 @@ class SVGCtx{
   toSVG(){while(this.open>0){this.out.push('</g>');this.open--}
     return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.w} ${this.h}" preserveAspectRatio="none" text-rendering="geometricPrecision" shape-rendering="geometricPrecision"><defs>${this.defs.join('')}</defs>${this.out.join('')}</svg>`}}
 function f2(v){return Math.round(v*100)/100}
+
+// ---------- comparison with an estimated crowd, for every game ----------
+// lil Benno has no live player data yet, so each game compares you with 20,000 simulated players.
+// The models below are built from typical human performance in similar games (see each note).
+const CROWDS={};
+function crowdGauss(R){let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function crowdPois(R,l){let k=0,p=1;const L=Math.exp(-l);do{k++;p*=R()}while(p>L);return k-1}
+function crowd(key,gen){if(!CROWDS[key]){const R=seeded('crowd-'+key),v=[];for(let i=0;i<20000;i++)v.push(gen(R));v.sort((a,b)=>a-b);CROWDS[key]={v,median:v[v.length>>1]}}return CROWDS[key]}
+const CROWD_MODELS={
+  // Catching a fleeing target: aimed clicks at moving targets take ~1–1.5 s for most people, and he speeds up after every catch.
+  catch:R=>{const skill=2.05*Math.exp(.33*crowdGauss(R));let t=0,n=0;while(true){t+=skill*(1+.06*n)*Math.exp(.35*crowdGauss(R));if(t>30)return n;n++}},
+  // Keepy-uppy: each touch can fail, more likely as the ball speeds up (a rising "hazard", like in endless reflex games).
+  keepy:R=>{const h=.045*Math.exp(.55*crowdGauss(R));let n=0;while(n<200&&R()>Math.min(.9,h*(1+.09*n)))n++;return n},
+  // Fighting game AI is usually tuned so that roughly 4 in 5 win on easy, half on normal and a quarter on hard.
+  fight_easy:R=>R()<.8?Math.max(1,Math.round(100*Math.pow(R(),.75))):0,
+  fight_medium:R=>R()<.5?Math.max(1,Math.round(100*Math.pow(R(),1.25))):0,
+  fight_hard:R=>R()<.27?Math.max(1,Math.round(100*Math.pow(R(),1.8))):0,
+  // Logic puzzles with a par: about a third match par, most finish within 2 extra moves, around 1 in 10 give up.
+  route:R=>{const r=R();return r<.34?0:r<.64?1:r<.8?2:r<.87?3:r<.9?4:99}};
+function crowdHTML(o){
+  // o: {key, score, lower, rows:[[a,b,c]], total:[label,value], bins:{n,idx(v),labels:[..] | axis:[a,b,c]}, unit(v), typical, note}
+  const C=crowd(o.key,CROWD_MODELS[o.key]),n=C.v.length;let worse=0,eq=0;
+  for(const v of C.v){if(v===o.score)eq++;else if(o.lower?v>o.score:v<o.score)worse++}
+  const better=Math.min(99,Math.max(1,Math.round(100*(worse+eq/2)/n))),top=Math.max(1,100-better);
+  const cnt=Array(o.bins.n).fill(0);for(const v of C.v)cnt[o.bins.idx(v)]++;const mx=Math.max(...cnt),mine=o.bins.idx(o.score);
+  const row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+  return`<div class="fxres">
+  ${o.rows?`<table class="fxbd">${o.rows.map(r=>row(...r)).join('')}${o.total?`<tr class="tot"><td>${o.total[0]}</td><td></td><td>${o.total[1]}</td></tr>`:''}</table>`:''}
+  <div class="fxkpi"><div><span>Better than</span><b>${better}%</b><span>of players*</span></div><div><span>Ranking</span><b>${better>=50?`Top ${top}%`:`Bottom ${better}%`}</b><span>today*</span></div><div><span>Typical result</span><b>${o.typical?o.typical(C):C.median}</b><span>${o.typUnit||''}</span></div></div>
+  <div class="fxhist${o.bins.labels?' lab':''}" role="img" aria-label="How other players did, your result is in the highlighted bar">${cnt.map((c,i)=>`<div class="${i===mine?'me':''}" style="height:${Math.max(4,Math.round(100*c/mx))}%">${i===mine?'<em>You</em>':''}</div>`).join('')}</div>
+  ${o.bins.labels?`<div class="fxlab">${o.bins.labels.map(l=>`<span>${l}</span>`).join('')}</div>`:`<div class="fxax"><span>${o.bins.axis[0]}</span><span>${o.bins.axis[1]}</span><span>${o.bins.axis[2]}</span></div>`}
+  <p class="fxnote">*Estimate. lil Benno has no live player statistics yet, so you're compared with a simulated crowd of 20,000 players, ${o.note}</p>
+</div>`}
 
 // ---------- Fix the pranks: points and comparison with an estimated crowd ----------
 const FIXPTS={per:100,bonusMax:300,bonusPerSec:2,hint:50,wrong:10,max:1200};
@@ -1408,7 +1442,7 @@ function startKeepy(){
       else{const grav=950+Math.min(g.n*14,600);b.vx+=wind(g.t)*dt;b.vy+=grav*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.spin*=.99;
         if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.8}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)*.8}
         if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)*.4}
-        if(b.y>FL-b.r){b.y=FL-b.r;g.done=true;setTimeout(()=>finish('keepy',g.n,g.n>=30?'World-class touch.':g.n>=12?'Solid feet. The wind wins in the end.':'The ball hit the ground. Try again tomorrow, or play Random.'),900)}}}
+        if(b.y>FL-b.r){b.y=FL-b.r;g.done=true;setTimeout(()=>finish('keepy',g.n,'<p>'+(g.n>=30?'World-class touch.':g.n>=12?'Solid feet. The wind wins in the end.':'The ball hit the ground. Try again tomorrow, or play Random.')+'</p>'+crowdHTML({key:'keepy',score:g.n,bins:{n:12,idx:v=>Math.min(11,Math.floor(v/4)),axis:['0','24','48+ touches']},typUnit:'touches',note:'modelled on endless reflex games, where many rounds end early and every extra touch gets harder as the ball speeds up.'})),900)}}}
     // Benno chases the ball along the ground
     const dx=b.x-g.bx;let target=STAND;
     if(!g.done&&Math.abs(dx)>14){g.f=dx>0?1:-1;g.bx+=Math.sign(dx)*Math.min(Math.abs(dx),430*dt);target=gait(g.t*16,1)}
@@ -1508,7 +1542,9 @@ function startFight(){
     const sc=won?Math.max(1,Math.round(p.hp)):0,secs=Math.round(TIME-g.time);
     const line=`${g.hits} hits, best combo ${p.best}, ${g.counters} counter${g.counters===1?'':'s'}, ${g.dodges} dodge${g.dodges===1?'':'s'} (${g.perfect} perfect), ${g.supers} Super${g.supers===1?'':'s'}, ${g.crosses} cross-up${g.crosses===1?'':'s'}.`;
     const on=` on ${D.n}`;if(official()&&stats('fight').day!==DAY)try{ls.set('fightdiff.played',DK)}catch(e){}
-    const wrap=t=>`<p>${t}</p>`;
+    const wrap=t=>`<p>${t}</p>`+crowdHTML({key:'fight_'+DK,score:sc,rows:[['Result','',won?(b.hp<=0?'K.O. win':'Win on points'):(p.hp<=0?'Knocked out':'Lost on points')],['Difficulty','',D.n],['HP left','',`${sc}`],['Hits · best combo','',`${g.hits} · ${p.best}`]],
+      bins:{n:11,idx:v=>v<=0?0:1+Math.min(9,Math.floor((v-1)/10)),axis:['Lost','50 HP','100 HP left']},typical:C=>`${Math.round(100*C.v.filter(v=>v>0).length/C.v.length)}%`,typUnit:`beat him on ${D.n}`,
+      note:`modelled on how fighting games usually tune their difficulty: about 4 in 5 players beat Easy, half beat Medium and around a quarter beat Hard. You're only compared with players on ${D.n}.`});
     setTimeout(()=>finish('fight',sc,wrap(won?(b.hp<=0?`K.O. in ${secs} seconds against Benno ${ST.name}${on}. ${line}`:`Time's up and you're ahead on points against Benno ${ST.name}${on}. ${line}`)
       :(p.hp<=0?`Benno ${ST.name} knocked you out${on}. He had ${Math.round(b.hp)} HP left. ${line}`:`Time's up: Benno ${ST.name} won on points${on}, ${Math.round(b.hp)} to ${Math.round(p.hp)}. ${line}`))),2400)}
   // ---- player hit lands ----
@@ -2039,7 +2075,7 @@ function startRoute(){
     const res=ROUTE.run(L,tools,true);g.path=res.path;g.res=res.res;g.i=0;g.tick=0;g.state='run';g.tries++;hudSet('r-tries',g.tries);g.msg='';$('#r-go').textContent='Stop'};
   $('#r-clear').onclick=()=>{if(g.done||g.state==='run')return;for(const[,k]of tools)inv[k]++;tools.clear();g.trail=null;upd()};
   $('#r-give').onclick=()=>{if(g.done)return;g.done=true;g.showSol=true;stopRun();
-    setTimeout(()=>{finish('route',-1,`One way to do it with ${par} tool${par===1?'':'s'}: ${sol.map(([, ,k])=>RTOOLS[k].n.toLowerCase()).join(', ')}. It's shown in the level above.`);$('#pl-route').hidden=false},300)};
+    setTimeout(()=>{finish('route',-1,`<p>One way to do it with ${par} tool${par===1?'':'s'}: ${sol.map(([, ,k])=>RTOOLS[k].n.toLowerCase()).join(', ')}. It's shown in the level above.</p>`+crowdHTML({key:'route',score:99,rows:[['Tools used','','gave up'],['Par','',par],['Tries','',g.tries]],bins:{n:6,idx:v=>v>=99?5:Math.min(4,v),labels:['Par','+1','+2','+3','+4 or more','Gave up']},typical:C=>C.median>=99?'Gave up':C.median?`+${C.median}`:'Par',typUnit:'tools over par',lower:true,note:'modelled on puzzle games with a par: about a third of players match par, most finish within a couple of extra tools and around 1 in 10 give up.'}));$('#pl-route').hidden=false},300)};
   const MSG={fell:'He fell off the map. Bridge the gap.',splat:'Splat! Falls of 4+ squares need water.',spiked:'Ouch, spikes!',stuck:'He is walking in circles. Change your plan.'};
   upd();
   // ---- art ----
@@ -2060,7 +2096,7 @@ function startRoute(){
     if(g.state==='run'&&g.path){g.tick+=dt;while(g.tick>=TICK&&g.i<g.path.length-1){g.tick-=TICK;g.i++}
       if(g.i>=g.path.length-1&&g.tick>=TICK*.6){const res=g.res;g.trail=g.path;
         if(res==='win'){g.state='win';g.done=true;const u=used();say(u<=par?'Perfect route!':'He made it!',99);
-          setTimeout(()=>finish('route',u,u<=par?`Perfect: you matched the par of ${par} tool${par===1?'':'s'} in ${g.tries} ${g.tries===1?'try':'tries'}.`:`Par is ${par} tool${par===1?'':'s'}. You used ${u}, in ${g.tries} ${g.tries===1?'try':'tries'}. Can you do it with fewer?`),1100)}
+          setTimeout(()=>finish('route',u,`<p>${u<=par?`Perfect: you matched the par of ${par} tool${par===1?'':'s'} in ${g.tries} ${g.tries===1?'try':'tries'}.`:`Par is ${par} tool${par===1?'':'s'}. You used ${u}, in ${g.tries} ${g.tries===1?'try':'tries'}. Can you do it with fewer?`}</p>`+crowdHTML({key:'route',score:Math.max(0,u-par),rows:[['Tools used','',u],['Par','',par],['Over par','',u>par?`+${u-par}`:'0'],['Tries','',g.tries]],bins:{n:6,idx:v=>v>=99?5:Math.min(4,v),labels:['Par','+1','+2','+3','+4 or more','Gave up']},typical:C=>C.median>=99?'Gave up':C.median?`+${C.median}`:'Par',typUnit:'tools over par',lower:true,note:'modelled on puzzle games with a par: about a third of players match par, most finish within a couple of extra tools and around 1 in 10 give up.'})),1100)}
         else{stopRun();say(MSG[res]||'Try again',2.6)}}}
     // sky
     const sk=c.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#9fd3ff');sk.addColorStop(1,'#e6f4ff');c.fillStyle=sk;c.fillRect(0,0,W,H);
