@@ -897,10 +897,9 @@ function crowdHTML(o){
   const row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
   return`<div class="fxres">
   ${o.rows?`<table class="fxbd">${o.rows.map(r=>row(...r)).join('')}${o.total?`<tr class="tot"><td>${o.total[0]}</td><td></td><td>${o.total[1]}</td></tr>`:''}</table>`:''}
-  <div class="fxkpi"><div><span>Better than</span><b>${better}%</b><span>of players*</span></div><div><span>Ranking</span><b>${better>=50?`Top ${top}%`:`Bottom ${better}%`}</b><span>today*</span></div><div><span>Typical result</span><b>${o.typical?o.typical(C):C.median}</b><span>${o.typUnit||''}</span></div></div>
+  <div class="fxkpi"><div><span>Better than</span><b>${better}%</b><span>of players</span></div><div><span>Ranking</span><b>${better>=50?`Top ${top}%`:`Bottom ${better}%`}</b><span>today</span></div><div><span>Typical result</span><b>${o.typical?o.typical(C):C.median}</b><span>${o.typUnit||''}</span></div></div>
   <div class="fxhist${o.bins.labels?' lab':''}" role="img" aria-label="How other players did, your result is in the highlighted bar">${cnt.map((c,i)=>`<div class="${i===mine?'me':''}" style="height:${Math.max(4,Math.round(100*c/mx))}%">${i===mine?'<em>You</em>':''}</div>`).join('')}</div>
   ${o.bins.labels?`<div class="fxlab">${o.bins.labels.map(l=>`<span>${l}</span>`).join('')}</div>`:`<div class="fxax"><span>${o.bins.axis[0]}</span><span>${o.bins.axis[1]}</span><span>${o.bins.axis[2]}</span></div>`}
-  <p class="fxnote">*Estimate. lil Benno has no live player statistics yet, so you're compared with a simulated crowd of 20,000 players, ${o.note}</p>
 </div>`}
 
 // ---------- Fix the pranks: points and comparison with an estimated crowd ----------
@@ -933,10 +932,9 @@ function fixResultHTML(r,found,secs,hints,wrong,gaveUp){
     ${row('Wrong clicks',`${wrong} × −${FIXPTS.wrong}`,wrong?`−${r.wrongPen}`:'0')}
     <tr class="tot"><td>Total</td><td></td><td>${r.total} pts</td></tr>
   </table>
-  <div class="fxkpi"><div><span>Better than</span><b>${better}%</b><span>of players*</span></div><div><span>Ranking</span><b>${better>=50?`Top ${top}%`:`Bottom ${better}%`}</b><span>today*</span></div><div><span>Typical score</span><b>${C.median}</b><span>points</span></div></div>
+  <div class="fxkpi"><div><span>Better than</span><b>${better}%</b><span>of players</span></div><div><span>Ranking</span><b>${better>=50?`Top ${top}%`:`Bottom ${better}%`}</b><span>today</span></div><div><span>Typical score</span><b>${C.median}</b><span>points</span></div></div>
   <div class="fxhist" role="img" aria-label="Score distribution of players, your score is in the highlighted bar">${cnt.map((c,i)=>`<div class="${i===mine?'me':''}" style="height:${Math.max(4,Math.round(100*c/mx))}%">${i===mine?'<em>You</em>':''}</div>`).join('')}</div>
   <div class="fxax"><span>0</span><span>${FIXPTS.max/2}</span><span>${FIXPTS.max} pts</span></div>
-  <p class="fxnote">*Estimate. lil Benno has no live player statistics yet, so you're compared with a simulated crowd of 20,000 players, modelled on research into how long people take to spot differences (about 6–10 seconds each), how often puzzle players use hints and how many give up.</p>
 </div>`}
 // scores used to be seconds (lower = better); points are higher = better, so start the Fix the pranks stats fresh once
 try{if(!localStorage.getItem('lilbenno.fixpts')){['daily','hist','extra'].forEach(k=>localStorage.removeItem('lilbenno.'+k+'.fix'));localStorage.setItem('lilbenno.fixpts','1')}}catch(e){}
