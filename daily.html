@@ -270,6 +270,18 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 .fxlab{display:flex;gap:5px;margin-top:6px;font-size:12px;color:var(--soft);text-align:center}.fxlab span{flex:1 1 0;min-width:0}
 .sharebox{display:block;width:100%;max-width:520px;margin:12px auto 0;font:600 15px Inter,sans-serif;padding:10px;border:3px solid var(--edge);border-radius:12px;resize:none}
 .grid3{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:980px;margin-inline:auto}@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)!important}}
+.c-green{background:#2f9e55;color:#fff}.gcol.c-green .sbtn{background:#2f9e55;color:#fff}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:none}@media(max-width:1000px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)!important}}
+.fcard{background:#fff;border:3px solid var(--edge);border-radius:22px;box-shadow:0 6px 0 var(--edge);max-width:420px;margin:8px auto 22px;padding:18px 16px 16px;text-align:center;display:grid;justify-items:center;gap:2px}
+.fcard.in{animation:fin .35s ease-out}@keyframes fin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.fstep{font:800 13px Inter,sans-serif;color:var(--soft)}.femo{font-size:84px;line-height:1.1}.fname{font:900 clamp(26px,5vw,34px)/1.1 Archivo,sans-serif}.fsub{font-size:13px;color:var(--soft)}
+.fcats{display:grid;gap:10px;max-width:560px;margin:0 auto}
+.fcat{display:grid;grid-template-columns:14px auto 1fr auto;align-items:center;gap:6px 12px;width:100%;min-height:56px;padding:10px 16px;border:3px solid var(--edge);border-radius:16px;background:#fff;color:#0c1117;font:800 17px Inter,sans-serif;text-align:left;box-shadow:0 4px 0 var(--edge)}
+button.fcat{cursor:pointer}button.fcat:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--edge)}button.fcat:active{transform:translateY(2px);box-shadow:0 2px 0 var(--edge)}button.fcat:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fcat i{width:14px;height:14px;border-radius:50%;grid-row:span 2}.fcat .fh{grid-column:4;color:var(--soft);font-size:14px}
+.fcat.done{background:#f3f6fa;box-shadow:none;grid-template-columns:14px minmax(0,1fr) auto}.fcat.done .fn{font-size:13px;color:var(--soft);grid-column:2}.fcat.done .ff{grid-column:2;font-size:17px}
+.fcat.done .fv{grid-column:2;font:600 13px Inter,sans-serif;color:var(--soft)}.fcat.done .fp{grid-column:3;grid-row:1/span 3;font:900 26px Archivo,sans-serif}.fcat.done i{grid-row:1/span 3}
+.fp.hi{color:#2f9e55}.fp.mid{color:#c58f00}.fp.lo{color:var(--red)}.fcat.new{animation:fpop .5s ease-out}@keyframes fpop{0%{transform:scale(.96);background:#fff6c9}100%{transform:none}}
 </style>
 </head>
 <body>
@@ -286,6 +298,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
         <a class="tile c-blue" href="#catch"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="10" width="104" height="70" rx="12" fill="#fff" opacity=".18"/><rect x="18" y="58" width="84" height="8" rx="4" fill="#fff" opacity=".55"/><g stroke="#0c1117" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="74,30 68,46 77,52 75,58"/><polyline points="68,46 60,53 53,51"/><polyline points="72,35 80,40 86,35"/><polyline points="72,35 63,37 60,31"/></g><circle cx="77" cy="24" r="6.5" fill="#fff" stroke="#0c1117" stroke-width="3.5"/><path d="M24 26 V50 L30 45 L34 54 L38 52 L34 43 L42 43 Z" fill="#fff" stroke="#0c1117" stroke-width="3" stroke-linejoin="round"/><path d="M44 24 h10 M46 32 h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span class="nm">Catch Benno</span></a>
         <a class="tile c-red" href="#fix"><svg viewBox="0 0 120 90" aria-hidden="true"><g transform="rotate(-8 60 45)"><rect x="22" y="14" width="76" height="62" rx="8" fill="#fff" stroke="#0c1117" stroke-width="3"/><rect x="30" y="22" width="44" height="7" rx="3" fill="#0c1117"/><g transform="rotate(180 46 52)"><rect x="30" y="38" width="32" height="28" rx="4" fill="#8ec5f0"/><circle cx="54" cy="46" r="4.5" fill="#ffd54d"/><path d="M30 60 Q44 50 62 58 V66 H30Z" fill="#7cc27a"/></g><rect x="68" y="40" width="22" height="4" rx="2" fill="#c3ccd8"/><rect x="68" y="49" width="18" height="4" rx="2" fill="#c3ccd8"/><rect x="68" y="58" width="22" height="4" rx="2" fill="#c3ccd8"/></g><circle cx="96" cy="20" r="11" fill="#ffd54d" stroke="#0c1117" stroke-width="3"/><path d="M96 14 v7 M96 25 v1" stroke="#0c1117" stroke-width="3.5" stroke-linecap="round"/></svg><span class="nm">Fix the pranks</span></a>
         <a class="tile c-ink" href="#keepy"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="70" cy="20" r="11" fill="#fff" stroke="#fff" stroke-width="2"/><circle cx="70" cy="20" r="10" fill="#fff" stroke="#0c1117" stroke-width="2.5"/><path d="M66 16l4 3 4-3-1-4h-6z" fill="#0c1117"/><path d="M58 34 Q64 30 70 34" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><g stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="44,46 46,66 40,80"/><polyline points="46,66 62,60 70,48"/><polyline points="44,52 34,60"/><polyline points="44,52 54,58"/></g><circle cx="43" cy="39" r="6.5" fill="#0c1117" stroke="#fff" stroke-width="3"/><rect x="10" y="82" width="100" height="5" rx="2.5" fill="#4f9d56"/></svg><span class="nm">Keepy-uppy</span></a>
+        <a class="tile c-green" href="#food"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke-linecap="round"><rect x="20" y="58" width="16" height="22" rx="3" fill="#fff" opacity=".55"/><rect x="44" y="40" width="16" height="40" rx="3" fill="#fff" opacity=".75"/><rect x="68" y="22" width="16" height="58" rx="3" fill="#fff"/><circle cx="76" cy="14" r="9" fill="#ffd54d" stroke="#0c1117" stroke-width="2.5"/><path d="M73 14l2 2 4-4" stroke="#0c1117" stroke-width="2.5" fill="none"/><path d="M92 30c8 0 12 6 12 14s-6 16-12 16-12-8-12-16 4-14 12-14z" fill="#ff3b30" stroke="#0c1117" stroke-width="2.5"/><path d="M92 30c0-5 3-8 7-9" stroke="#0c1117" stroke-width="2.5" fill="none"/></g></svg><span class="nm">Foodrankle</span></a>
         <a class="tile c-light" href="#fight"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4.5"><g stroke="#ff3b30"><circle cx="30" cy="22" r="8" fill="#fff" stroke-width="3.5"/><path d="M32 31 L36 56 M36 56 L26 78 M36 56 L44 78 M34 38 L48 34 L60 33 M33 40 L42 46 L46 38"/></g><g stroke="#005ca9"><circle cx="90" cy="24" r="8" fill="#fff" stroke-width="3.5"/><path d="M88 33 L84 58 M84 58 L76 79 M84 58 L94 79 M86 40 L76 44 L74 34 M87 42 L80 50 L72 46"/></g></g><path d="M64 26 l3 6 6 1-5 4 2 6-6-3-6 3 2-6-5-4 6-1z" fill="#ffd54d" stroke="#0c1117" stroke-width="2"/></svg><span class="nm">Fight Benno</span></a>
       </div>
     </div>
@@ -310,6 +323,10 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
       <div class="gcol c-ink">
         <a class="tile c-ink big" href="#keepy"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="70" cy="20" r="11" fill="#fff" stroke="#fff" stroke-width="2"/><circle cx="70" cy="20" r="10" fill="#fff" stroke="#0c1117" stroke-width="2.5"/><path d="M66 16l4 3 4-3-1-4h-6z" fill="#0c1117"/><path d="M58 34 Q64 30 70 34" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><g stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="44,46 46,66 40,80"/><polyline points="46,66 62,60 70,48"/><polyline points="44,52 34,60"/><polyline points="44,52 54,58"/></g><circle cx="43" cy="39" r="6.5" fill="#0c1117" stroke="#fff" stroke-width="3"/><rect x="10" y="82" width="100" height="5" rx="2.5" fill="#4f9d56"/></svg><span class="nm">Keepy-uppy</span><span class="st" id="st-keepy">Play</span></a>
         <div class="sbtns"><a class="sbtn" href="#keepy/random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c4 0 6 10 10 10h4M3 17h3c1.6 0 2.8-1.6 3.9-3.6M13.6 9.6C14.6 8.2 15.6 7 17 7h3M17 4l3 3-3 3M17 14l3 3-3 3" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Random</a><button class="sbtn" type="button" data-arch="keepy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Archive</button></div>
+      </div>
+      <div class="gcol c-green">
+        <a class="tile c-green big" href="#food"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke-linecap="round"><rect x="20" y="58" width="16" height="22" rx="3" fill="#fff" opacity=".55"/><rect x="44" y="40" width="16" height="40" rx="3" fill="#fff" opacity=".75"/><rect x="68" y="22" width="16" height="58" rx="3" fill="#fff"/><circle cx="76" cy="14" r="9" fill="#ffd54d" stroke="#0c1117" stroke-width="2.5"/><path d="M73 14l2 2 4-4" stroke="#0c1117" stroke-width="2.5" fill="none"/><path d="M92 30c8 0 12 6 12 14s-6 16-12 16-12-8-12-16 4-14 12-14z" fill="#ff3b30" stroke="#0c1117" stroke-width="2.5"/><path d="M92 30c0-5 3-8 7-9" stroke="#0c1117" stroke-width="2.5" fill="none"/></g></svg><span class="nm">Foodrankle</span><span class="st" id="st-food">Play</span></a>
+        <div class="sbtns"><a class="sbtn" href="#food/random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c4 0 6 10 10 10h4M3 17h3c1.6 0 2.8-1.6 4-3.6M14 9.6C15.2 8 16.4 7 18 7h2M17 4l3 3-3 3M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Random</a><button class="sbtn" type="button" data-arch="food"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Archive</button></div>
       </div>
       <div class="gcol c-light">
         <a class="tile c-light big" href="#fight"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4.5"><g stroke="#ff3b30"><circle cx="30" cy="22" r="8" fill="#fff" stroke-width="3.5"/><path d="M32 31 L36 56 M36 56 L26 78 M36 56 L44 78 M34 38 L48 34 L60 33 M33 40 L42 46 L46 38"/></g><g stroke="#005ca9"><circle cx="90" cy="24" r="8" fill="#fff" stroke-width="3.5"/><path d="M88 33 L84 58 M84 58 L76 79 M84 58 L94 79 M86 40 L76 44 L74 34 M87 42 L80 50 L72 46"/></g></g><path d="M64 26 l3 6 6 1-5 4 2 6-6-3-6 3 2-6-5-4 6-1z" fill="#ffd54d" stroke="#0c1117" stroke-width="2"/></svg><span class="nm">Fight Benno</span><span class="st" id="st-fight">Play</span></a>
@@ -350,6 +367,17 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
     </div>
     <div class="dres" id="res-keepy" hidden></div>
   </section>
+  <section class="dgame" id="g-food" hidden>
+    <div class="gtitle"><a class="back" href="#">← All games</a><br><span class="badge">Daily game</span><h1>Foodrankle</h1><p class="sub" data-sub></p></div>
+    <div class="intro" id="in-food"><div class="card how"><b>How to play:</b> You get six foods, one at a time, and you never know which food comes next. Put each one into one of six categories: <b>Protein, Calories, Sugar, Fat, Fiber</b> or <b>Salt</b>. Every category can only be used once. A food scores more the more it has of that category compared with the other 82 foods in the game, per 100 g: chicken breast is great for Protein, honey for Sugar, soy sauce for Salt. Up to 100 points per food, 600 in total.</div><button class="cbtn go" type="button" data-start="food">Play</button></div>
+    <div id="pl-food" hidden>
+      <div class="hud"><span>Points<b id="f2-pts">0</b></span></div>
+      <div class="fcard" id="f2-card"><span class="fstep" id="f2-step"></span><div class="femo" id="f2-emo" aria-hidden="true"></div><div class="fname" id="f2-name"></div><span class="fsub">per 100 g</span></div>
+      <div class="fcats" id="f2-cats" aria-label="Categories"></div>
+    </div>
+    <div class="dres" id="res-food" hidden></div>
+  </section>
+
   <section class="dgame" id="g-fight" hidden>
     <div class="gtitle"><a class="back" href="#">← All games</a><br><span class="badge">Daily game</span><h1>Fight Benno</h1><p class="sub" data-sub></p></div>
     <div class="intro" id="in-fight"><div class="card how"><b>How to play:</b> Step into the ring with Benno and knock him out within 75 seconds. Pick Easy, Medium or Hard first: only your first fight of the day counts. Walk with <b>A / D</b> or the arrow keys: jabs only reach up close, kicks a little further, and swinging from too far away misses. <b>Jump</b> (W or ↑) over his kicks, kick in mid-air for a <i>flying kick</i> that smashes his guard, or jump right over him for a <i>cross-up</i>: he needs a moment to turn around. Careful, he can answer jumps with an uppercut. <b>Jab</b> (J or 1) is quick, <b>Kick</b> (K or 2) hits harder and breaks his guard. Hold <b>Block</b> (L or 3) against punches and <b>Dodge</b> (Space or 4) kicks and uppercuts: dodge late for a <i>perfect dodge</i>. Every move costs stamina (yellow bar). Hits, counters and perfect dodges fill your <b>Super</b> (purple bar, S or 5), a punch that smashes through everything.<br><br>A yellow <b>!</b> means a punch, red a kick. When Benno gets angry he speeds up, fakes attacks and throws uppercuts (purple <b>!</b>). He also learns: block too much and he kicks more, dodge too early and he fakes you out. He has a different fighting style every day.</div><div class="dl" style="text-align:center">Difficulty</div><div id="x-diff"></div><div class="row xgo"><button class="cbtn go" type="button" data-start="fight">Fight Benno</button><a class="cbtn" href="#duel">Fight a friend online</a></div></div>
@@ -583,6 +611,7 @@ const GAMES={
   catch:{name:'Catch Benno',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`${v} points catching Benno in 30 seconds`},
   fix:{name:'Fix the pranks',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`scored ${v} of 1200 points`},
   keepy:{name:'Keepy-uppy',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`${v} points of keepy-uppy`},
+  food:{name:'Foodrankle',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`${v} of 600 points`},
   fight:{name:'Fight Benno',unit:v=>v?`${v} HP`:'K.O.',better:(a,b)=>a>b,share:v=>(v?`beat Benno with ${v} HP left`:'got knocked out by Benno')+` on ${(FDIFF[ls.get('fightdiff.played')]||FDIFF[fightDiff]).n}`},
 };
 const stats=g=>ls.get('daily.'+g)||{last:0,streak:0,best:null,day:0,score:null};
@@ -594,7 +623,7 @@ function record(g,score){const st=stats(g);if(st.day===DAY)return false;
 $('#dayLabel').textContent=`Challenge #${DAY}, ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}.`;
 
 $('#dayLabel').textContent=$('#dayLabel').textContent.replace(/[.]$/,'');
-const ORDER=['catch','fix','keepy','fight'];
+const ORDER=['catch','fix','keepy','food','fight'];
 let active=null,current=null;
 const PLAY={day:DAY,rand:0};
 const PKEY=()=>PLAY.rand?'r'+PLAY.rand:PLAY.day;
@@ -624,7 +653,7 @@ function route(hh){if(hh==null)hh=location.hash;lastRoute=hh;stopActive();closeM
 addEventListener('hashchange',()=>{if(location.hash!==lastRoute)route(location.hash)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();go(a.getAttribute('href'))});
 document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.start)));
-function start(g){stopActive();showPart(g,'pl');active=({catch:startCatch,fix:startFix,keepy:startKeepy,fight:startFight})[g]();
+function start(g){stopActive();showPart(g,'pl');active=({catch:startCatch,fix:startFix,keepy:startKeepy,food:startFood,fight:startFight})[g]();
   const el=$('#pl-'+g);const r=el.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.4)scrollTo({top:scrollY+r.top-90,behavior:'smooth'})}
 function finish(g,score,extra){active=null;const counted=official()&&record(g,score);if(counted)ls.set('extra.'+g,extra);
   if(!PLAY.rand){const h=hist(g);if(h[PLAY.day]==null){h[PLAY.day]=score;ls.set('hist.'+g,h)}}
@@ -861,7 +890,7 @@ const CROWD_MODELS={
   fight_hard:R=>R()<.27?Math.max(1,Math.round(100*Math.pow(R(),1.8))):0,};
 function crowdHTML(o){
   // o: {key, score, lower, rows:[[a,b,c]], total:[label,value], bins:{n,idx(v),labels:[..] | axis:[a,b,c]}, unit(v), typical, note}
-  const C=crowd(o.key,CROWD_MODELS[o.key]),n=C.v.length;let worse=0,eq=0;
+  const C=crowd(o.key,o.gen||CROWD_MODELS[o.key]),n=C.v.length;let worse=0,eq=0;
   for(const v of C.v){if(v===o.score)eq++;else if(o.lower?v>o.score:v<o.score)worse++}
   const better=Math.min(99,Math.max(1,Math.round(100*(worse+eq/2)/n))),top=Math.max(1,100-better);
   const cnt=Array(o.bins.n).fill(0);for(const v of C.v)cnt[o.bins.idx(v)]++;const mx=Math.max(...cnt),mine=o.bins.idx(o.score);
@@ -1493,6 +1522,65 @@ function startKeepy(){
   hud();
   if(TEST)window.__dk=g;
   return{stop(){g.done=true;g.stopped=true}}}
+
+
+// ---------- game: Foodrankle ----------
+// Typical values per 100 g (as eaten), rounded, based on USDA FoodData Central and common product labels.
+// [name, picture, protein g, kcal, sugar g, fat g, fiber g, salt g]
+const FOODS=[
+ ['Chicken breast','🍗',31,165,0,3.6,0,.18],['Salmon','🐟',25,206,0,12,0,.15],['Tuna (canned)','🥫',26,116,0,1,0,.9],['Beef steak','🥩',26,250,0,15,0,.15],
+ ['Boiled egg','🥚',13,155,1.1,11,0,.31],['Bacon','🥓',37,541,0,42,0,4.3],['Salami','🍖',22,407,1,34,0,4.5],['Ham','🍖',21,145,1,6,0,2.6],
+ ['Beef jerky','🥩',33,410,9,26,1.8,4.6],['Sardines','🐟',25,208,0,11,0,.8],['Parmesan','🧀',36,392,.9,26,0,3.8],['Cheddar','🧀',25,403,.5,33,0,1.6],
+ ['Mozzarella','🧀',22,300,1,22,0,1.6],['Feta','🧀',14,264,4.1,21,0,2.8],['Cottage cheese','🥣',11,98,2.7,4.3,0,.9],['Greek yogurt','🥣',10,59,3.2,.4,0,.09],
+ ['Whole milk','🥛',3.3,61,5,3.3,0,.11],['Tofu','🧊',17,144,.6,9,2.3,.03],['Edamame','🫛',11,121,2.2,5,5.2,.02],['Lentils','🫘',9,116,1.8,.4,7.9,0],
+ ['Chickpeas','🫘',8.9,164,4.8,2.6,7.6,.06],['Black beans','🫘',8.9,132,.3,.5,8.7,0],['Hummus','🥙',7.9,166,.3,9.6,6,.95],['Peanut butter','🥜',25,588,9,50,6,1.1],
+ ['Almonds','🌰',21,579,4.4,50,12.5,0],['Pumpkin seeds','🎃',30,559,1.4,49,6,.02],['Sunflower seeds','🌻',21,584,2.6,51,8.6,.02],['Chia seeds','🌱',17,486,0,31,34,.04],
+ ['Dried coconut','🥥',6.9,660,7.4,65,16,.09],['Oats','🌾',13,389,1,7,10.6,0],['Wholemeal bread','🍞',13,247,6,3.4,7,1.1],['White bread','🍞',9,266,5,3.3,2.7,1.2],
+ ['Croissant','🥐',8.2,406,11,21,2.6,1.2],['Pasta (cooked)','🍝',5.8,158,.6,.9,1.8,0],['White rice (cooked)','🍚',2.7,130,.1,.3,.4,0],['Quinoa (cooked)','🍚',4.4,120,.9,1.9,2.8,.02],
+ ['Cornflakes','🥣',7.5,357,8,.4,3.3,1.8],['Popcorn (plain)','🍿',13,387,.9,4.5,15,0],['Pretzels','🥨',10,380,2.8,2.6,3,3.4],['Potato chips','🥔',7,536,.3,35,4.4,1.3],
+ ['French fries','🍟',3.4,312,.3,15,3.8,.5],['Boiled potato','🥔',1.9,87,.9,.1,1.8,0],['Sweet potato','🍠',2,90,6.5,.2,3.3,.09],['Cheese pizza','🍕',11,266,3.6,10,2.3,1.5],
+ ['Hamburger','🍔',13,254,6,11,1.5,1.2],['Instant noodles','🍜',10,440,2,17,2.4,4.5],['Banana','🍌',1.1,89,12,.3,2.6,0],['Apple','🍎',.3,52,10,.2,2.4,0],
+ ['Orange','🍊',.9,47,9.4,.1,2.4,0],['Strawberries','🍓',.7,32,4.9,.3,2,0],['Grapes','🍇',.7,69,15.5,.2,.9,0],['Mango','🥭',.8,60,13.7,.4,1.6,0],
+ ['Raspberries','🫐',1.2,52,4.4,.7,6.5,0],['Watermelon','🍉',.6,30,6.2,.2,.4,0],['Kiwi','🥝',1.1,61,9,.5,3,0],['Pear','🍐',.4,57,9.8,.1,3.1,0],
+ ['Avocado','🥑',2,160,.7,15,6.7,.02],['Dates','🌴',1.8,277,66,.2,6.7,0],['Raisins','🍇',3.1,299,59,.5,3.7,.03],['Broccoli','🥦',2.8,34,1.7,.4,2.6,.08],
+ ['Spinach','🥬',2.9,23,.4,.4,2.2,.2],['Carrot','🥕',.9,41,4.7,.2,2.8,.17],['Tomato','🍅',.9,18,2.6,.2,1.2,.01],['Cucumber','🥒',.7,15,1.7,.1,.5,0],
+ ['Sweet corn','🌽',3.3,86,6.3,1.4,2,.04],['Green peas','🫛',5.4,81,5.7,.4,5.1,.01],['Mushrooms','🍄',3.1,22,2,.3,1,.01],['Green olives','🫒',1,145,.5,15,3.3,3.9],
+ ['Pickles','🥒',.3,12,1.3,.2,1,2],['Soy sauce','🍶',8,53,.4,.6,.8,13.7],['Ketchup','🍅',1,101,22,.1,.3,2.3],['Mayonnaise','🥚',1,680,.6,75,0,1.6],
+ ['Butter','🧈',.9,717,.1,81,0,1.6],['Olive oil','🫒',0,884,0,100,0,0],['Honey','🍯',.3,304,82,0,.2,.01],['Milk chocolate','🍫',7.6,535,52,30,3.4,.2],
+ ['Dark chocolate','🍫',7.8,598,24,43,11,.05],['Chocolate spread','🍫',6.3,539,56,31,3.4,.1],['Gummy bears','🐻',6.9,343,46,.1,0,.05],['Glazed donut','🍩',5,421,22,23,1.2,.8],
+ ['Vanilla ice cream','🍨',3.5,207,21,11,.7,.2],['Cola','🥤',0,42,10.6,0,0,.01],['Orange juice','🧃',.7,45,8.4,.2,.2,0]];
+const FCATS=[['protein','Protein','g','#2fa84f'],['kcal','Calories','kcal','#ff6a2b'],['sugar','Sugar','g','#ff6fb5'],['fat','Fat','g','#ffb300'],['fiber','Fiber','g','#8a5a2b'],['salt','Salt','g','#005ca9']];
+// rank of every food in every category (1 = most); points = share of the other foods it beats (100 for the top food, 0 when it has the least)
+const FRANK=FCATS.map((_,ci)=>{const v=FOODS.map(f=>f[2+ci]);return v.map(x=>1+v.filter(y=>y>x).length)});
+const FBELOW=FCATS.map((_,ci)=>{const v=FOODS.map(f=>f[2+ci]);return v.map(x=>v.filter(y=>y<x).length)});
+const fPts=(fi,ci)=>Math.round(100*FBELOW[ci][fi]/(FOODS.length-1));
+const fVal=(fi,ci)=>{const x=FOODS[fi][2+ci];return(ci===1?Math.round(x):x>=10?Math.round(x):+x.toFixed(1))+' '+FCATS[ci][2]};
+function fBest(ids){let best=-1,arr=null;const perm=(a,used,acc,sum)=>{if(a===ids.length){if(sum>best){best=sum;arr=acc.slice()}return}
+  for(let c=0;c<FCATS.length;c++)if(!used[c]){used[c]=1;acc.push(c);perm(a+1,used,acc,sum+fPts(ids[a],c));acc.pop();used[c]=0}};perm(0,[],[],0);return{best,arr}}
+function startFood(){
+  const R=seeded('food'+PKEY()),pool=FOODS.map((_,i)=>i),ids=[];while(ids.length<6)ids.push(pool.splice(Math.floor(R()*pool.length),1)[0]);
+  const g={i:0,picks:Array(6).fill(null),busy:false,done:false},box=$('#f2-cats');
+  const card=()=>{const f=FOODS[ids[g.i]];$('#f2-emo').textContent=f[1];$('#f2-name').textContent=f[0];$('#f2-step').textContent=`Food ${g.i+1} of 6`;
+    const c=$('#f2-card');c.classList.remove('in');void c.offsetWidth;c.classList.add('in')};
+  const draw=()=>{box.innerHTML=FCATS.map(([k,n,u,col],ci)=>{const p=g.picks[ci];
+    if(p==null)return`<button type="button" class="fcat" data-c="${ci}"><i style="background:${col}"></i><span class="fn">${n}</span><span class="fh">Pick</span></button>`;
+    const fi=ids[p],pts=fPts(fi,ci);return`<div class="fcat done${p===g.i-1&&g.busy?' new':''}"><i style="background:${col}"></i><span class="fn">${n}</span><span class="ff">${FOODS[fi][1]} ${FOODS[fi][0]}</span><span class="fv">${fVal(fi,ci)} · #${FRANK[ci][fi]} of ${FOODS.length}</span><b class="fp ${pts>=70?'hi':pts>=40?'mid':'lo'}">${pts}</b></div>`}).join('');
+    $('#f2-pts').textContent=g.picks.reduce((s,p,ci)=>s+(p==null?0:fPts(ids[p],ci)),0)};
+  box.onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||g.busy||g.done)return;const ci=+b.dataset.c;g.picks[ci]=g.i;g.i++;g.busy=true;draw();
+    if(g.i<6)setTimeout(()=>{g.busy=false;card();draw()},850);else{g.done=true;setTimeout(end,1100)}};
+  function end(){const tot=g.picks.reduce((s,p,ci)=>s+fPts(ids[p],ci),0),B=fBest(ids);
+    const rows=FCATS.map(([k,n],ci)=>{const fi=ids[g.picks[ci]];return[n,`${FOODS[fi][1]} ${FOODS[fi][0]} · ${fVal(fi,ci)}`,`${fPts(fi,ci)}`]});
+    const bestList=ids.map((fi,a)=>`${FOODS[fi][0]} → ${FCATS[B.arr[a]][1]}`).join(', ');
+    // simulated players: they know roughly how each food ranks, not exactly, and don't know which food comes next either
+    const P=ids.map(fi=>FCATS.map((_,ci)=>fPts(fi,ci)));
+    const gen=Rg=>{const sd=28*Math.exp(.45*crowdGauss(Rg)),free=[0,1,2,3,4,5];let s=0;
+      for(let a=0;a<6;a++){let bi=0,bv=-1e9;for(let j=0;j<free.length;j++){const v=P[a][free[j]]+sd*crowdGauss(Rg);if(v>bv){bv=v;bi=j}}s+=P[a][free[bi]];free.splice(bi,1)}return s};
+    finish('food',tot,`<p>${tot===B.best?'Perfect: that is the best possible score with these six foods!':`The best possible score with these six foods was <b>${B.best}</b>: ${bestList}.`}</p>`+
+      crowdHTML({key:'food'+PKEY(),gen,score:tot,rows,total:['Total',`${tot} of 600`],bins:{n:12,idx:v=>Math.min(11,Math.floor(v/50)),axis:['0','300','600 pts']},typUnit:'points',
+        note:'who know roughly, but not exactly, how much protein, sugar, salt and so on each food has, and who, like you, don\u2019t know which food comes next. Food values are typical amounts per 100 g, based on USDA FoodData Central and common product labels.'}))}
+  card();draw();
+  if(TEST)window.__dfood={g,ids,fPts,FRANK};
+  return{stop(){g.done=true}}}
 
 
 // ---------- game: fight Benno ----------
