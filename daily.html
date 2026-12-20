@@ -647,7 +647,7 @@ function finish(g,score,extra){active=null;const counted=official()&&record(g,sc
 function renderResult(g,score,extra,practice,earlier){const st=stats(g),G=GAMES[g],box=$('#res-'+g);showPart(g,'res');
   const others=ORDER.filter(k=>k!==g&&stats(k).day!==DAY);
   box.innerHTML=`<div class="card"><div class="dres-k">${G.name} · ${PLABEL()}${practice?' · practice':''}</div>
-  <div class="dres-score">${G.unit(score)}</div>${extra?(extra.startsWith('<')?extra:`<p>${extra}</p>`):''}
+  <div class="dres-score">${G.unit(score)}</div>${extra?(extra.startsWith('<')?extra.replace(/<div><span>Ranking<\/span>.*?<\/div>/,'').replace(/<span>Typical (result|score)<\/span>/,'<span>Average result</span>'):`<p>${extra}</p>`):''}
   <p class="dres-meta">${!official()?'Practice rounds don\u2019t change your streak. ':practice?'Only your first round counts. Today\u2019s score: '+G.unit(st.score)+'. ':''}Streak <b>${st.streak} day${st.streak===1?'':'s'}</b>${st.best!=null?` · Best <b>${G.unit(st.best)}</b>`:''}</p>
   <div class="row"><button class="cbtn small" type="button" data-share style="background:var(--blue);color:#fff;border-color:#003f75;box-shadow:0 5px 0 #003f75">Share result</button><button class="cbtn small" type="button" data-again>${earlier?'Play again for fun':'Play again'}</button>${others.length?`<a class="cbtn small" href="#${others[0]}">Next: ${GAMES[others[0]].name} →</a>`:''}</div></div>
   <div class="dcta"><b>He does this on every website.</b><p>Get lil Benno for Chrome and he moves into your browser: running from your mouse, pulling pranks and waiting to be caught. Free.</p><a class="cbtn white" href="lil-Benno.html">Add to Chrome</a></div>
@@ -856,7 +856,7 @@ function f2(v){return Math.round(v*100)/100}
 const CROWDS={};
 function crowdGauss(R){let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
 function crowdPois(R,l){let k=0,p=1;const L=Math.exp(-l);do{k++;p*=R()}while(p>L);return k-1}
-function crowd(key,gen){if(!CROWDS[key]){const R=seeded('crowd-'+key),v=[];for(let i=0;i<20000;i++)v.push(gen(R));v.sort((a,b)=>a-b);CROWDS[key]={v,median:v[v.length>>1]}}return CROWDS[key]}
+function crowd(key,gen){if(!CROWDS[key]){const R=seeded('crowd-'+key),v=[];for(let i=0;i<20000;i++)v.push(gen(R));v.sort((a,b)=>a-b);CROWDS[key]={v,median:v[v.length>>1],mean:Math.round(v.reduce((a,b)=>a+b,0)/v.length)}}return CROWDS[key]}
 const CROWD_MODELS={
   // Catching a fleeing target: aimed clicks at moving targets take ~1–1.5 s for most people, and he speeds up after every catch.
   catch:R=>{const skill=2.05*Math.exp(.33*crowdGauss(R));let t=0,n=0;while(true){t+=skill*(1+.06*n)*Math.exp(.35*crowdGauss(R));if(t>30)return n;n++}},
@@ -878,7 +878,7 @@ function crowdHTML(o){
   const row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
   return`<div class="fxres">
   ${o.rows?`<table class="fxbd">${o.rows.map(r=>row(...r)).join('')}${o.total?`<tr class="tot"><td>${o.total[0]}</td><td></td><td>${o.total[1]}</td></tr>`:''}</table>`:''}
-  <div class="fxkpi"><div><span>Better than</span><b>${better}%</b><span>of players</span></div><div><span>Typical result</span><b>${o.typical?o.typical(C):C.median}</b><span>${o.typUnit||''}</span></div></div>
+  <div class="fxkpi"><div><span>Better than</span><b>${better}%</b><span>of players</span></div><div><span>Average result</span><b>${o.typical?o.typical(C):C.mean}</b><span>${o.typUnit||''}</span></div></div>
   <div class="fxhist${o.bins.labels?' lab':''}" role="img" aria-label="How other players did, your result is in the highlighted bar">${cnt.map((c,i)=>`<div class="${i===mine?'me':''}" style="height:${Math.max(4,Math.round(100*c/mx))}%">${i===mine?'<em>You</em>':''}</div>`).join('')}</div>
   ${o.bins.labels?`<div class="fxlab">${o.bins.labels.map(l=>`<span>${l}</span>`).join('')}</div>`:`<div class="fxax"><span>${o.bins.axis[0]}</span><span>${o.bins.axis[1]}</span><span>${o.bins.axis[2]}</span></div>`}
 </div>`}
@@ -898,7 +898,7 @@ const FIXCROWD=(()=>{let cache=null;
     const pts=[];for(let i=0;i<20000;i++){const z=gauss(),t=95*Math.exp(.42*z);
       const gave=(z>1.4&&R()<.6)||R()<.02,hints=Math.min(3,pois(.9*Math.exp(.6*z))),wrong=pois(2+1.2*Math.max(0,z));
       const found=gave?3+Math.floor(R()*5):9;pts.push(fixPoints(found,t,hints,wrong,gave).total)}
-    pts.sort((a,b)=>a-b);cache={pts,median:pts[pts.length>>1]};return cache}})();
+    pts.sort((a,b)=>a-b);cache={pts,median:pts[pts.length>>1],mean:Math.round(pts.reduce((a,b)=>a+b,0)/pts.length)};return cache}})();
 function fixResultHTML(r,found,secs,hints,wrong,gaveUp){
   const C=FIXCROWD(),n=C.pts.length;let below=0,eq=0;for(const v of C.pts){if(v<r.total)below++;else if(v===r.total)eq++}
   const better=Math.min(99,Math.max(1,Math.round(100*(below+eq/2)/n))),top=Math.max(1,100-better);
@@ -913,7 +913,7 @@ function fixResultHTML(r,found,secs,hints,wrong,gaveUp){
     ${row('Wrong clicks',`${wrong} × −${FIXPTS.wrong}`,wrong?`−${r.wrongPen}`:'0')}
     <tr class="tot"><td>Total</td><td></td><td>${r.total} pts</td></tr>
   </table>
-  <div class="fxkpi"><div><span>Better than</span><b>${better}%</b><span>of players</span></div><div><span>Typical score</span><b>${C.median}</b><span>points</span></div></div>
+  <div class="fxkpi"><div><span>Better than</span><b>${better}%</b><span>of players</span></div><div><span>Average result</span><b>${C.mean}</b><span>points</span></div></div>
   <div class="fxhist" role="img" aria-label="Score distribution of players, your score is in the highlighted bar">${cnt.map((c,i)=>`<div class="${i===mine?'me':''}" style="height:${Math.max(4,Math.round(100*c/mx))}%">${i===mine?'<em>You</em>':''}</div>`).join('')}</div>
   <div class="fxax"><span>0</span><span>${FIXPTS.max/2}</span><span>${FIXPTS.max} pts</span></div>
 </div>`}
