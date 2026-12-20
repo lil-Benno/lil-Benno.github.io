@@ -281,6 +281,12 @@ button.fcat{cursor:pointer}button.fcat:hover{transform:translateY(-2px);box-shad
 .fcat i{width:14px;height:14px;border-radius:50%;grid-row:span 2}.fcat .fh{grid-column:4;color:var(--soft);font-size:14px}
 .fcat.done{background:#f3f6fa;box-shadow:none;grid-template-columns:14px minmax(0,1fr) auto}.fcat.done .fn{font-size:13px;color:var(--soft);grid-column:2}.fcat.done .ff{grid-column:2;font-size:17px}
 .fcat.done .fv{grid-column:2;font:600 13px Inter,sans-serif;color:var(--soft)}.fcat.done .fp{grid-column:3;grid-row:1/span 3;font:900 26px Archivo,sans-serif}.fcat.done i{grid-row:1/span 3}
+.fxcmp th{font:700 13px Inter,sans-serif;color:var(--soft);text-align:left;padding:0 4px 6px;border-bottom:2px solid #e3e8ee}.fxcmp th:first-child{width:24%}
+.fxbd.fxcmp td.fc2{font-weight:800;white-space:nowrap;text-align:left}.fxcmp td.fc2 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.fxbd.fxcmp td.ff2{text-align:left;color:var(--ink)}.fxcmp td.ff2 span{display:block;font-weight:600}.fxcmp td.ff2 small{display:block;color:var(--soft);font-size:13px}
+.fxcmp td.fp2{text-align:right;font-weight:900;font-variant-numeric:tabular-nums;padding-right:12px}.fxcmp tr.same td{background:#e8f6ec}
+.fxcmp tr.tot td.fp2{font:900 20px Archivo,sans-serif}
+@media(max-width:560px){.fxcmp{font-size:14px}.fxcmp td.fc2 i{display:none}.fxcmp td.fp2{padding-right:6px}}
 .fp.hi{color:#2f9e55}.fp.mid{color:#c58f00}.fp.lo{color:var(--red)}.fcat.new{animation:fpop .5s ease-out}@keyframes fpop{0%{transform:scale(.96);background:#fff6c9}100%{transform:none}}
 .grid3{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:980px;margin-inline:auto}@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)!important}}
 </style>
@@ -1465,7 +1471,7 @@ const FCATS=[['protein','Protein','g','#2fa84f'],['kcal','Calories','kcal','#ff6
 const FRANK=FCATS.map((_,ci)=>{const v=FOODS.map(f=>f[2+ci]);return v.map(x=>1+v.filter(y=>y>x).length)});
 const FBELOW=FCATS.map((_,ci)=>{const v=FOODS.map(f=>f[2+ci]);return v.map(x=>v.filter(y=>y<x).length)});
 const fPts=(fi,ci)=>Math.round(100*FBELOW[ci][fi]/(FOODS.length-1));
-const fVal=(fi,ci)=>{const x=FOODS[fi][2+ci];return(ci===1?Math.round(x):x>=10?Math.round(x):+x.toFixed(1))+' '+FCATS[ci][2]};
+const fVal=(fi,ci)=>{const x=FOODS[fi][2+ci];return(ci===1?Math.round(x):x>=10?Math.round(x):x>0&&x<.1?+x.toFixed(2):+x.toFixed(1))+' '+FCATS[ci][2]};
 function fBest(ids){let best=-1,arr=null;const perm=(a,used,acc,sum)=>{if(a===ids.length){if(sum>best){best=sum;arr=acc.slice()}return}
   for(let c=0;c<FCATS.length;c++)if(!used[c]){used[c]=1;acc.push(c);perm(a+1,used,acc,sum+fPts(ids[a],c));acc.pop();used[c]=0}};perm(0,[],[],0);return{best,arr}}
 function startFood(){
@@ -1480,14 +1486,17 @@ function startFood(){
   box.onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||g.busy||g.done)return;const ci=+b.dataset.c;g.picks[ci]=g.i;g.i++;g.busy=true;draw();
     if(g.i<6)setTimeout(()=>{g.busy=false;card();draw()},850);else{g.done=true;setTimeout(end,1100)}};
   function end(){const tot=g.picks.reduce((s,p,ci)=>s+fPts(ids[p],ci),0),B=fBest(ids);
-    const rows=FCATS.map(([k,n],ci)=>{const fi=ids[g.picks[ci]];return[n,`${FOODS[fi][1]} ${FOODS[fi][0]} · ${fVal(fi,ci)}`,`${fPts(fi,ci)}`]});
-    const bestList=ids.map((fi,a)=>`${FOODS[fi][0]} → ${FCATS[B.arr[a]][1]}`).join(', ');
+    const bestFor=[];ids.forEach((fi,a)=>bestFor[B.arr[a]]=fi);
+    const cell=(fi,ci)=>`<td class="ff2"><span>${FOODS[fi][1]} ${FOODS[fi][0]}</span><small>${fVal(fi,ci)}</small></td><td class="fp2">${fPts(fi,ci)}</td>`;
+    const table=`<table class="fxbd fxcmp"><thead><tr><th>Category</th><th colspan="2">Your picks</th><th colspan="2">Best possible</th></tr></thead><tbody>${FCATS.map(([k,n,u,col],ci)=>{const mine=ids[g.picks[ci]],best=bestFor[ci];
+      return`<tr class="${mine===best?'same':''}"><td class="fc2"><i style="background:${col}"></i>${n}</td>${cell(mine,ci)}${cell(best,ci)}</tr>`}).join('')}
+      <tr class="tot"><td>Total</td><td></td><td class="fp2">${tot}</td><td></td><td class="fp2">${B.best}</td></tr></tbody></table>`;
     // simulated players: they know roughly how each food ranks, not exactly, and don't know which food comes next either
     const P=ids.map(fi=>FCATS.map((_,ci)=>fPts(fi,ci)));
     const gen=Rg=>{const sd=28*Math.exp(.45*crowdGauss(Rg)),free=[0,1,2,3,4,5];let s=0;
       for(let a=0;a<6;a++){let bi=0,bv=-1e9;for(let j=0;j<free.length;j++){const v=P[a][free[j]]+sd*crowdGauss(Rg);if(v>bv){bv=v;bi=j}}s+=P[a][free[bi]];free.splice(bi,1)}return s};
-    finish('food',tot,`<p>${tot===B.best?'Perfect: that is the best possible score with these six foods!':`The best possible score with these six foods was <b>${B.best}</b>: ${bestList}.`}</p>`+
-      crowdHTML({key:'food'+PKEY(),gen,score:tot,rows,total:['Total',`${tot} of 600`],bins:{n:12,idx:v=>Math.min(11,Math.floor(v/50)),axis:['0','300','600 pts']},typUnit:'points',
+    finish('food',tot,`<p>${tot===B.best?'Perfect: that is the best possible score with these six foods!':`You scored <b>${tot}</b> of the best possible <b>${B.best}</b> with these six foods. Rows in green match the best picks.`}</p>`+table+
+      crowdHTML({key:'food'+PKEY(),gen,score:tot,bins:{n:12,idx:v=>Math.min(11,Math.floor(v/50)),axis:['0','300','600 pts']},typUnit:'points',
         note:'who know roughly, but not exactly, how much protein, sugar, salt and so on each food has, and who, like you, don\u2019t know which food comes next. Food values are typical amounts per 100 g, based on USDA FoodData Central and common product labels.'}))}
   card();draw();
   if(TEST)window.__dfood={g,ids,fPts,FRANK};
