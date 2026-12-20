@@ -282,6 +282,7 @@ button.fcat{cursor:pointer}button.fcat:hover{transform:translateY(-2px);box-shad
 .fcat.done{background:#f3f6fa;box-shadow:none;grid-template-columns:14px minmax(0,1fr) auto}.fcat.done .fn{font-size:13px;color:var(--soft);grid-column:2}.fcat.done .ff{grid-column:2;font-size:17px}
 .fcat.done .fv{grid-column:2;font:600 13px Inter,sans-serif;color:var(--soft)}.fcat.done .fp{grid-column:3;grid-row:1/span 3;font:900 26px Archivo,sans-serif}.fcat.done i{grid-row:1/span 3}
 .fp.hi{color:#2f9e55}.fp.mid{color:#c58f00}.fp.lo{color:var(--red)}.fcat.new{animation:fpop .5s ease-out}@keyframes fpop{0%{transform:scale(.96);background:#fff6c9}100%{transform:none}}
+.grid3{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:980px;margin-inline:auto}@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -297,7 +298,6 @@ button.fcat{cursor:pointer}button.fcat:hover{transform:translateY(-2px);box-shad
       <div class="tiles">
         <a class="tile c-blue" href="#catch"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="10" width="104" height="70" rx="12" fill="#fff" opacity=".18"/><rect x="18" y="58" width="84" height="8" rx="4" fill="#fff" opacity=".55"/><g stroke="#0c1117" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="74,30 68,46 77,52 75,58"/><polyline points="68,46 60,53 53,51"/><polyline points="72,35 80,40 86,35"/><polyline points="72,35 63,37 60,31"/></g><circle cx="77" cy="24" r="6.5" fill="#fff" stroke="#0c1117" stroke-width="3.5"/><path d="M24 26 V50 L30 45 L34 54 L38 52 L34 43 L42 43 Z" fill="#fff" stroke="#0c1117" stroke-width="3" stroke-linejoin="round"/><path d="M44 24 h10 M46 32 h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span class="nm">Catch Benno</span></a>
         <a class="tile c-red" href="#fix"><svg viewBox="0 0 120 90" aria-hidden="true"><g transform="rotate(-8 60 45)"><rect x="22" y="14" width="76" height="62" rx="8" fill="#fff" stroke="#0c1117" stroke-width="3"/><rect x="30" y="22" width="44" height="7" rx="3" fill="#0c1117"/><g transform="rotate(180 46 52)"><rect x="30" y="38" width="32" height="28" rx="4" fill="#8ec5f0"/><circle cx="54" cy="46" r="4.5" fill="#ffd54d"/><path d="M30 60 Q44 50 62 58 V66 H30Z" fill="#7cc27a"/></g><rect x="68" y="40" width="22" height="4" rx="2" fill="#c3ccd8"/><rect x="68" y="49" width="18" height="4" rx="2" fill="#c3ccd8"/><rect x="68" y="58" width="22" height="4" rx="2" fill="#c3ccd8"/></g><circle cx="96" cy="20" r="11" fill="#ffd54d" stroke="#0c1117" stroke-width="3"/><path d="M96 14 v7 M96 25 v1" stroke="#0c1117" stroke-width="3.5" stroke-linecap="round"/></svg><span class="nm">Fix the pranks</span></a>
-        <a class="tile c-ink" href="#keepy"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="70" cy="20" r="11" fill="#fff" stroke="#fff" stroke-width="2"/><circle cx="70" cy="20" r="10" fill="#fff" stroke="#0c1117" stroke-width="2.5"/><path d="M66 16l4 3 4-3-1-4h-6z" fill="#0c1117"/><path d="M58 34 Q64 30 70 34" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><g stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="44,46 46,66 40,80"/><polyline points="46,66 62,60 70,48"/><polyline points="44,52 34,60"/><polyline points="44,52 54,58"/></g><circle cx="43" cy="39" r="6.5" fill="#0c1117" stroke="#fff" stroke-width="3"/><rect x="10" y="82" width="100" height="5" rx="2.5" fill="#4f9d56"/></svg><span class="nm">Keepy-uppy</span></a>
         <a class="tile c-green" href="#food"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke-linecap="round"><rect x="20" y="58" width="16" height="22" rx="3" fill="#fff" opacity=".55"/><rect x="44" y="40" width="16" height="40" rx="3" fill="#fff" opacity=".75"/><rect x="68" y="22" width="16" height="58" rx="3" fill="#fff"/><circle cx="76" cy="14" r="9" fill="#ffd54d" stroke="#0c1117" stroke-width="2.5"/><path d="M73 14l2 2 4-4" stroke="#0c1117" stroke-width="2.5" fill="none"/><path d="M92 30c8 0 12 6 12 14s-6 16-12 16-12-8-12-16 4-14 12-14z" fill="#ff3b30" stroke="#0c1117" stroke-width="2.5"/><path d="M92 30c0-5 3-8 7-9" stroke="#0c1117" stroke-width="2.5" fill="none"/></g></svg><span class="nm">Foodrankle</span></a>
         <a class="tile c-light" href="#fight"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4.5"><g stroke="#ff3b30"><circle cx="30" cy="22" r="8" fill="#fff" stroke-width="3.5"/><path d="M32 31 L36 56 M36 56 L26 78 M36 56 L44 78 M34 38 L48 34 L60 33 M33 40 L42 46 L46 38"/></g><g stroke="#005ca9"><circle cx="90" cy="24" r="8" fill="#fff" stroke-width="3.5"/><path d="M88 33 L84 58 M84 58 L76 79 M84 58 L94 79 M86 40 L76 44 L74 34 M87 42 L80 50 L72 46"/></g></g><path d="M64 26 l3 6 6 1-5 4 2 6-6-3-6 3 2-6-5-4 6-1z" fill="#ffd54d" stroke="#0c1117" stroke-width="2"/></svg><span class="nm">Fight Benno</span></a>
       </div>
@@ -319,10 +319,6 @@ button.fcat{cursor:pointer}button.fcat:hover{transform:translateY(-2px);box-shad
       <div class="gcol c-red">
         <a class="tile c-red big" href="#fix"><svg viewBox="0 0 120 90" aria-hidden="true"><g transform="rotate(-8 60 45)"><rect x="22" y="14" width="76" height="62" rx="8" fill="#fff" stroke="#0c1117" stroke-width="3"/><rect x="30" y="22" width="44" height="7" rx="3" fill="#0c1117"/><g transform="rotate(180 46 52)"><rect x="30" y="38" width="32" height="28" rx="4" fill="#8ec5f0"/><circle cx="54" cy="46" r="4.5" fill="#ffd54d"/><path d="M30 60 Q44 50 62 58 V66 H30Z" fill="#7cc27a"/></g><rect x="68" y="40" width="22" height="4" rx="2" fill="#c3ccd8"/><rect x="68" y="49" width="18" height="4" rx="2" fill="#c3ccd8"/><rect x="68" y="58" width="22" height="4" rx="2" fill="#c3ccd8"/></g><circle cx="96" cy="20" r="11" fill="#ffd54d" stroke="#0c1117" stroke-width="3"/><path d="M96 14 v7 M96 25 v1" stroke="#0c1117" stroke-width="3.5" stroke-linecap="round"/></svg><span class="nm">Fix the pranks</span><span class="st" id="st-fix">Play</span></a>
         <div class="sbtns"><a class="sbtn" href="#fix/random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c4 0 6 10 10 10h4M3 17h3c1.6 0 2.8-1.6 3.9-3.6M13.6 9.6C14.6 8.2 15.6 7 17 7h3M17 4l3 3-3 3M17 14l3 3-3 3" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Random</a><button class="sbtn" type="button" data-arch="fix"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Archive</button></div>
-      </div>
-      <div class="gcol c-ink">
-        <a class="tile c-ink big" href="#keepy"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="70" cy="20" r="11" fill="#fff" stroke="#fff" stroke-width="2"/><circle cx="70" cy="20" r="10" fill="#fff" stroke="#0c1117" stroke-width="2.5"/><path d="M66 16l4 3 4-3-1-4h-6z" fill="#0c1117"/><path d="M58 34 Q64 30 70 34" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><g stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="44,46 46,66 40,80"/><polyline points="46,66 62,60 70,48"/><polyline points="44,52 34,60"/><polyline points="44,52 54,58"/></g><circle cx="43" cy="39" r="6.5" fill="#0c1117" stroke="#fff" stroke-width="3"/><rect x="10" y="82" width="100" height="5" rx="2.5" fill="#4f9d56"/></svg><span class="nm">Keepy-uppy</span><span class="st" id="st-keepy">Play</span></a>
-        <div class="sbtns"><a class="sbtn" href="#keepy/random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c4 0 6 10 10 10h4M3 17h3c1.6 0 2.8-1.6 3.9-3.6M13.6 9.6C14.6 8.2 15.6 7 17 7h3M17 4l3 3-3 3M17 14l3 3-3 3" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Random</a><button class="sbtn" type="button" data-arch="keepy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Archive</button></div>
       </div>
       <div class="gcol c-green">
         <a class="tile c-green big" href="#food"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke-linecap="round"><rect x="20" y="58" width="16" height="22" rx="3" fill="#fff" opacity=".55"/><rect x="44" y="40" width="16" height="40" rx="3" fill="#fff" opacity=".75"/><rect x="68" y="22" width="16" height="58" rx="3" fill="#fff"/><circle cx="76" cy="14" r="9" fill="#ffd54d" stroke="#0c1117" stroke-width="2.5"/><path d="M73 14l2 2 4-4" stroke="#0c1117" stroke-width="2.5" fill="none"/><path d="M92 30c8 0 12 6 12 14s-6 16-12 16-12-8-12-16 4-14 12-14z" fill="#ff3b30" stroke="#0c1117" stroke-width="2.5"/><path d="M92 30c0-5 3-8 7-9" stroke="#0c1117" stroke-width="2.5" fill="none"/></g></svg><span class="nm">Foodrankle</span><span class="st" id="st-food">Play</span></a>
@@ -358,15 +354,6 @@ button.fcat{cursor:pointer}button.fcat:hover{transform:translateY(-2px);box-shad
     <div class="dres" id="res-fix" hidden></div>
   </section>
 
-  <section class="dgame" id="g-keepy" hidden>
-    <div class="gtitle"><a class="back" href="#">← All games</a><br><span class="badge">Daily game</span><h1>Keepy-uppy</h1><p class="sub" data-sub></p></div>
-    <div class="intro" id="in-keepy"><div class="card how"><b>How to play:</b> Keep Benno's football in the air. Click the ball to kick it up, and click on its side to steer it. Every touch is worth <b>10 points</b>. Hit the gold dot in the middle of the ball for a <b>perfect kick</b> (+5). Steer the ball through the <b>stars</b> for +30 each. The ball gets faster every touch, today's wind keeps pushing it, and from the 10th touch <b>birds</b> fly through and knock it off course.</div><button class="cbtn go" type="button" data-start="keepy">Play</button></div>
-    <div id="pl-keepy" hidden>
-      <div class="hud"><span>Points<b id="k-pts">0</b></span><span>Touches<b id="k-n">0</b></span><span>Stars<b id="k-st">0</b></span></div>
-      <canvas class="dcv" id="k-cv" aria-label="Keepy-uppy game area"></canvas>
-    </div>
-    <div class="dres" id="res-keepy" hidden></div>
-  </section>
   <section class="dgame" id="g-food" hidden>
     <div class="gtitle"><a class="back" href="#">← All games</a><br><span class="badge">Daily game</span><h1>Foodrankle</h1><p class="sub" data-sub></p></div>
     <div class="intro" id="in-food"><div class="card how"><b>How to play:</b> You get six foods, one at a time, and you never know which food comes next. Put each one into one of six categories: <b>Protein, Calories, Sugar, Fat, Fiber</b> or <b>Salt</b>. Every category can only be used once. A food scores more the more it has of that category compared with the other 82 foods in the game, per 100 g: chicken breast is great for Protein, honey for Sugar, soy sauce for Salt. Up to 100 points per food, 600 in total.</div><button class="cbtn go" type="button" data-start="food">Play</button></div>
@@ -610,12 +597,11 @@ const ls={get(k){try{return JSON.parse(localStorage.getItem('lilbenno.'+k)||'nul
 const GAMES={
   catch:{name:'Catch Benno',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`${v} points catching Benno in 30 seconds`},
   fix:{name:'Fix the pranks',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`scored ${v} of 1200 points`},
-  keepy:{name:'Keepy-uppy',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`${v} points of keepy-uppy`},
   food:{name:'Foodrankle',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`${v} of 600 points`},
   fight:{name:'Fight Benno',unit:v=>v?`${v} HP`:'K.O.',better:(a,b)=>a>b,share:v=>(v?`beat Benno with ${v} HP left`:'got knocked out by Benno')+` on ${(FDIFF[ls.get('fightdiff.played')]||FDIFF[fightDiff]).n}`},
 };
 const stats=g=>ls.get('daily.'+g)||{last:0,streak:0,best:null,day:0,score:null};
-try{if(!localStorage.getItem('lilbenno.pts2')){for(const g of['catch','keepy']){const st=ls.get('daily.'+g);if(st){st.best=null;st.score=null;if(st.day===DAY){st.day=0;st.last=DAY-1}ls.set('daily.'+g,st)}localStorage.removeItem('lilbenno.hist.'+g);localStorage.removeItem('lilbenno.extra.'+g)}localStorage.setItem('lilbenno.pts2','1')}}catch(e){}
+try{if(!localStorage.getItem('lilbenno.pts2')){for(const g of['catch']){const st=ls.get('daily.'+g);if(st){st.best=null;st.score=null;if(st.day===DAY){st.day=0;st.last=DAY-1}ls.set('daily.'+g,st)}localStorage.removeItem('lilbenno.hist.'+g);localStorage.removeItem('lilbenno.extra.'+g)}localStorage.setItem('lilbenno.pts2','1')}}catch(e){}
 function record(g,score){const st=stats(g);if(st.day===DAY)return false;
   st.streak=st.last===DAY-1?st.streak+1:1;st.last=DAY;st.day=DAY;st.score=score;
   if(st.best==null||GAMES[g].better(score,st.best))st.best=score;ls.set('daily.'+g,st);return true}
@@ -623,7 +609,7 @@ function record(g,score){const st=stats(g);if(st.day===DAY)return false;
 $('#dayLabel').textContent=`Challenge #${DAY}, ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}.`;
 
 $('#dayLabel').textContent=$('#dayLabel').textContent.replace(/[.]$/,'');
-const ORDER=['catch','fix','keepy','food','fight'];
+const ORDER=['catch','fix','food','fight'];
 let active=null,current=null;
 const PLAY={day:DAY,rand:0};
 const PKEY=()=>PLAY.rand?'r'+PLAY.rand:PLAY.day;
@@ -653,7 +639,7 @@ function route(hh){if(hh==null)hh=location.hash;lastRoute=hh;stopActive();closeM
 addEventListener('hashchange',()=>{if(location.hash!==lastRoute)route(location.hash)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();go(a.getAttribute('href'))});
 document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.start)));
-function start(g){stopActive();showPart(g,'pl');active=({catch:startCatch,fix:startFix,keepy:startKeepy,food:startFood,fight:startFight})[g]();
+function start(g){stopActive();showPart(g,'pl');active=({catch:startCatch,fix:startFix,food:startFood,fight:startFight})[g]();
   const el=$('#pl-'+g);const r=el.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.4)scrollTo({top:scrollY+r.top-90,behavior:'smooth'})}
 function finish(g,score,extra){active=null;const counted=official()&&record(g,score);if(counted)ls.set('extra.'+g,extra);
   if(!PLAY.rand){const h=hist(g);if(h[PLAY.day]==null){h[PLAY.day]=score;ls.set('hist.'+g,h)}}
@@ -874,16 +860,11 @@ function crowd(key,gen){if(!CROWDS[key]){const R=seeded('crowd-'+key),v=[];for(l
 const CROWD_MODELS={
   // Catching a fleeing target: aimed clicks at moving targets take ~1–1.5 s for most people, and he speeds up after every catch.
   catch:R=>{const skill=2.05*Math.exp(.33*crowdGauss(R));let t=0,n=0;while(true){t+=skill*(1+.06*n)*Math.exp(.35*crowdGauss(R));if(t>30)return n;n++}},
-  // Keepy-uppy: each touch can fail, more likely as the ball speeds up (a rising "hazard", like in endless reflex games).
-  keepy:R=>{const h=.045*Math.exp(.55*crowdGauss(R));let n=0;while(n<200&&R()>Math.min(.9,h*(1+.09*n)))n++;return n},
   // Catch Benno with points: the same catch times, plus streaks (catches under 2.5 s apart), golden windows, decoy clicks and missed clicks.
   catch2:R=>{const skill=2.05*Math.exp(.33*crowdGauss(R)),care=Math.exp(.4*crowdGauss(R));let t=0,n=0,pts=0,st=0,last=-9,gs=6+R()*3,ge=gs+3;
     while(true){t+=skill*(1+.06*n)*Math.exp(.35*crowdGauss(R));if(t>30)break;while(t>ge+.0001&&ge<30){gs=ge+6+R()*4;ge=gs+3}const gold=t>=gs&&t<ge;
       st=t-last<2.5?Math.min(3,st+1):1;last=t;pts+=(gold?30:10)*st;if(gold)ge=t;n++}
     return Math.max(0,pts-2*crowdPois(R,2.5*care)-15*crowdPois(R,.6*care))},
-  // Keepy-uppy with points: 10 per touch, a perfect kick now and then (+5), and stars steered through (+30).
-  keepy2:R=>{const h=.045*Math.exp(.55*crowdGauss(R)),aim=Math.min(.5,.12*Math.exp(.5*crowdGauss(R)));let n=0,pts=0;
-    while(n<200&&R()>Math.min(.9,h*(1+.09*n))){n++;pts+=10+(R()<aim?5:0)+(n>1&&R()<aim*.55?30:0)}return pts},
   // Fighting game AI is usually tuned so that roughly 4 in 5 win on easy, half on normal and a quarter on hard.
   fight_easy:R=>R()<.8?Math.max(1,Math.round(100*Math.pow(R(),.75))):0,
   fight_medium:R=>R()<.5?Math.max(1,Math.round(100*Math.pow(R(),1.25))):0,
@@ -1453,74 +1434,6 @@ const pk=(a,R)=>a[Math.floor(R()*a.length)];
 const GUARD={lean:.08,air:0,nearArm:[.5,2.0],farArm:[.3,2.2],nearLeg:[.3,.2],farLeg:[-.3,.2]};
 function hudSet(id,v){const e=$('#'+id);if(e)e.textContent=v}
 function canvasPop(c,q){c.globalAlpha=Math.min(1,q.l*2);c.font='900 20px Archivo,sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeStyle='#fff';c.strokeText(q.t,q.x,q.y);c.fillStyle=q.c;c.fillText(q.t,q.x,q.y);c.globalAlpha=1}
-
-// ---------- game: keepy-uppy ----------
-function startKeepy(){
-  const cv=$('#k-cv'),R=seeded('keepy'+PKEY());const W=cv.clientWidth,H=cv.clientHeight,FL=H-46,s=1.9;
-  const wa=(.4+R()*.6)*(R()<.5?-1:1)*120,wf=.25+R()*.45,wp=R()*6;
-  const g={n:0,t:0,done:false,started:false,ball:{x:W/2,y:FL-250,vx:0,vy:0,r:17,spin:0},bx:W/2+60,f:-1,kick:0,pose:{...STAND},pops:[],
-    pts:0,perfect:0,stars:0,star:null,bird:null,birdNext:0,birds:0,sparks:[]};
-  const wind=t=>g.started?wa*(.35+Math.sin(t*wf+wp)):0;
-  const newStar=()=>{for(let k=0;k<30;k++){const x=50+R()*(W-100),y=70+R()*Math.max(40,FL-360);if(!g.star||Math.hypot(x-g.star.x,y-g.star.y)>200)return{x,y,t:0}}return{x:W/2,y:90,t:0}};
-  const hud=()=>{hudSet('k-pts',g.pts);hudSet('k-n',g.n);hudSet('k-st',g.stars)};
-  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  cv.onpointerdown=e=>{if(g.done)return;const[px,py]=pos(e),b=g.ball;
-    if(Math.hypot(px-b.x,py-b.y)<b.r+24){const first=!g.started;g.started=true;g.n++;
-      const off=b.x-px,perfect=Math.abs(off)<7&&Math.abs(py-b.y)<b.r;
-      b.vy=-(640+Math.min(g.n*5,170))*(perfect?1.08:1);b.vx=clamp(off*9+(b.vx*.3),-420,420);b.spin=off*.3;
-      const got=perfect?15:10;g.pts+=got;if(perfect)g.perfect++;
-      g.kick=.28;g.pops.push({x:clamp(b.x,70,W-70),y:b.y-30,l:.7,t:perfect?`perfect! +${got}`:`+${got}`,c:perfect?'#c58f00':'#005ca9'});
-      if(first){g.star=newStar();g.birdNext=g.t+9}hud()}
-    else g.pops.push({x:clamp(px,40,W-40),y:py-10,l:.5,t:"miss",c:"#6b7684"})};
-  let last=performance.now();
-  (function loop(now){if(g.stopped||$('#pl-keepy').hidden)return;const dt=Math.min(.033,(now-last)/1000);last=now;g.t+=dt;const b=g.ball;
-    if(!g.done){
-      if(!g.started){b.y=FL-250+Math.sin(g.t*3)*8}
-      else{const grav=950+Math.min(g.n*14,600);b.vx+=wind(g.t)*dt;b.vy+=grav*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.spin*=.99;
-        if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.8}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)*.8}
-        if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)*.4}
-        // star: steer the ball through it
-        if(g.star){g.star.t+=dt;if(Math.hypot(b.x-g.star.x,b.y-g.star.y)<b.r+18){g.stars++;g.pts+=30;g.pops.push({x:g.star.x,y:g.star.y-20,l:.9,t:'star! +30',c:'#c58f00'});
-          for(let i=0;i<16;i++){const a=i/16*Math.PI*2;g.sparks.push({x:g.star.x,y:g.star.y,vx:Math.cos(a)*170,vy:Math.sin(a)*170,l:.5})}g.star=newStar();hud()}}
-        // birds from the 10th touch: they knock the ball off course
-        if(g.n>=10&&!g.bird&&g.t>=g.birdNext){const d=R()<.5?1:-1;g.bird={x:d>0?-30:W+30,y:80+R()*Math.max(60,FL-380),d,v:150+R()*70,hit:false}}
-        if(g.bird){const q=g.bird;q.x+=q.d*q.v*dt;q.y+=Math.sin(g.t*3)*20*dt;
-          if(!q.hit&&Math.hypot(b.x-q.x,b.y-q.y)<b.r+16){q.hit=true;g.birds++;b.vx=q.d*260+(R()-.5)*120;b.vy=Math.max(b.vy,60);q.v*=1.8;g.pops.push({x:clamp(q.x,50,W-50),y:q.y-20,l:.8,t:"bird!",c:'#ff3b30'})}
-          if(q.x<-50||q.x>W+50){g.bird=null;g.birdNext=g.t+4+R()*4}}
-        if(b.y>FL-b.r){b.y=FL-b.r;g.done=true;setTimeout(()=>{const sc=g.pts;finish('keepy',sc,'<p>'+(sc>=450?'World-class touch.':sc>=150?'Solid feet. The wind wins in the end.':'The ball hit the ground. Try again tomorrow, or play Random.')+` <b>${g.n} touch${g.n===1?'':'es'}</b>, ${g.stars} star${g.stars===1?'':'s'}`+(g.birds?` and ${g.birds} bird${g.birds===1?'':'s'} in the way.`:'.')+'</p>'+crowdHTML({key:'keepy2',score:sc,
-          rows:[['Touches',`${g.n} × 10`,`${g.n*10}`],['Perfect kicks',`${g.perfect} × 5`,`+${g.perfect*5}`],['Stars',`${g.stars} × 30`,`+${g.stars*30}`]],total:['Total',`${sc} pts`],
-          bins:{n:12,idx:v=>Math.min(11,Math.floor(v/50)),axis:['0','300','600 pts']},typUnit:'points',note:'modelled on endless reflex games, where many rounds end early and every touch gets harder as the ball speeds up, and on how often players hit a perfect kick or steer the ball through a star.'}))},900)}}}
-    // Benno chases the ball along the ground
-    const dx=b.x-g.bx;let target=STAND;
-    if(!g.done&&Math.abs(dx)>14){g.f=dx>0?1:-1;g.bx+=Math.sign(dx)*Math.min(Math.abs(dx),430*dt);target=gait(g.t*16,1)}
-    if(g.kick>0){g.kick-=dt;target=P({lean:-.1,nearArm:[1.2,.6],farArm:[-.9,.5],nearLeg:[1.7,.2],farLeg:[-.1,.1]})}
-    if(g.done)target=P({lean:.1,nearArm:[.3,2.4],farArm:[.2,2.4],nearLeg:[.1,.05],farLeg:[-.1,.05]});
-    g.pose=lerpPose(g.pose,target,1-Math.exp(-dt*18));
-    const c=fit(cv),sky=c.createLinearGradient(0,0,0,FL);sky.addColorStop(0,'#3f8fd6');sky.addColorStop(1,'#cfe4f6');c.fillStyle=sky;c.fillRect(0,0,W,H);
-    c.fillStyle='#4f9d56';c.fillRect(0,FL,W,H-FL);c.fillStyle='#5fb066';for(let x=0;x<W;x+=60)c.fillRect(x,FL,30,H-FL);
-    c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=3;c.beginPath();c.moveTo(0,FL+2);c.lineTo(W,FL+2);c.stroke();
-    // wind sock
-    const w=wind(g.t),wx=W-90;c.strokeStyle='#0c1117';c.lineWidth=3;c.beginPath();c.moveTo(wx,FL);c.lineTo(wx,FL-120);c.stroke();
-    c.fillStyle='#ff3b30';c.beginPath();const len=Math.max(10,Math.abs(w)*.45),d=w>=0?1:-1;c.moveTo(wx,FL-120);c.lineTo(wx+d*len,FL-114);c.lineTo(wx+d*len,FL-106);c.lineTo(wx,FL-100);c.fill();
-    c.font='800 13px Inter,sans-serif';c.fillStyle='#0c1117';c.textAlign='center';c.fillText(g.started?`wind ${w>0?'→':'←'} ${Math.round(Math.abs(w)/12)}`:'wind',wx,FL-130);
-    // star
-    if(g.star&&!g.done){const q=g.star,k=Math.min(1,q.t*4),rr=16*k*(1+.08*Math.sin(g.t*6));c.save();c.translate(q.x,q.y);c.rotate(g.t*.8);c.fillStyle='#ffd54d';c.strokeStyle='#c58f00';c.lineWidth=2.5;c.beginPath();
-      for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r2=i%2?rr*.45:rr;c.lineTo(Math.cos(a)*r2,Math.sin(a)*r2)}c.closePath();c.fill();c.stroke();c.restore()}
-    // bird
-    if(g.bird){const q=g.bird,fl=Math.sin(g.t*18)*7;c.strokeStyle='#0c1117';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(q.x-14,q.y-fl);c.quadraticCurveTo(q.x-6,q.y-4,q.x,q.y+2);c.quadraticCurveTo(q.x+6,q.y-4,q.x+14,q.y-fl);c.stroke();
-      c.fillStyle='#ffb300';c.beginPath();c.moveTo(q.x+q.d*3,q.y+1);c.lineTo(q.x+q.d*9,q.y+3);c.lineTo(q.x+q.d*3,q.y+5);c.fill()}
-    c.save();c.translate(g.bx,FL);c.scale(s,s);drawFig(c,g.pose,g.f);c.restore();
-    c.save();c.translate(b.x,b.y);c.rotate(g.t*b.spin*.2);c.scale(b.r/5.2,b.r/5.2);drawBall(c,0,0,'foot',g.t);c.restore();
-    // aim dot: kicking the dead centre is a perfect kick
-    if(!g.done&&g.started){c.fillStyle='rgba(197,143,0,.85)';c.beginPath();c.arc(b.x,b.y,3,0,Math.PI*2);c.fill()}
-    for(const q of g.sparks){q.l-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;c.globalAlpha=Math.max(0,q.l*2);c.fillStyle='#ffd54d';c.fillRect(q.x-2,q.y-2,4,4)}c.globalAlpha=1;g.sparks=g.sparks.filter(q=>q.l>0);
-    if(!g.started){c.font='900 26px Archivo,sans-serif';c.fillStyle='#0c1117';c.textAlign='center';c.fillText('Click the ball to kick it up',W/2,FL-300)}
-    g.pops=g.pops.filter(q=>(q.l-=dt)>0);for(const q of g.pops){q.y-=40*dt;canvasPop(c,q)}
-    requestAnimationFrame(loop)})(performance.now());
-  hud();
-  if(TEST)window.__dk=g;
-  return{stop(){g.done=true;g.stopped=true}}}
-
 
 // ---------- game: Foodrankle ----------
 // Typical values per 100 g (as eaten), rounded, based on USDA FoodData Central and common product labels.
