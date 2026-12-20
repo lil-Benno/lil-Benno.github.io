@@ -367,13 +367,13 @@ button.fcat{cursor:pointer}button.fcat:hover{transform:translateY(-2px);box-shad
 
   <section class="dgame" id="g-fight" hidden>
     <div class="gtitle"><a class="back" href="#">← All games</a><br><span class="badge">Daily game</span><h1>Fight Benno</h1><p class="sub" data-sub></p></div>
-    <div class="intro" id="in-fight"><div class="card how"><b>How to play:</b> Step into the ring with Benno and knock him out within 75 seconds. Pick Easy, Medium or Hard first: only your first fight of the day counts. Walk with <b>A / D</b> or the arrow keys: jabs only reach up close, kicks a little further, and swinging from too far away misses. <b>Jump</b> (W or ↑) over his kicks, kick in mid-air for a <i>flying kick</i> that smashes his guard, or jump right over him for a <i>cross-up</i>: he needs a moment to turn around. Careful, he can answer jumps with an uppercut. <b>Jab</b> (J or 1) is quick, <b>Kick</b> (K or 2) hits harder and breaks his guard. Hold <b>Block</b> (L or 3) against punches and <b>Dodge</b> (Space or 4) kicks and uppercuts: dodge late for a <i>perfect dodge</i>. Every move costs stamina (yellow bar). Hits, counters and perfect dodges fill your <b>Super</b> (purple bar, S or 5), a punch that smashes through everything.<br><br>A yellow <b>!</b> means a punch, red a kick. When Benno gets angry he speeds up, fakes attacks and throws uppercuts (purple <b>!</b>). He also learns: block too much and he kicks more, dodge too early and he fakes you out. He has a different fighting style every day.</div><div class="dl" style="text-align:center">Difficulty</div><div id="x-diff"></div><div class="row xgo"><button class="cbtn go" type="button" data-start="fight">Fight Benno</button><a class="cbtn" href="#duel">Fight a friend online</a></div></div>
+    <div class="intro" id="in-fight"><div class="card how"><b>How to play:</b> Step into the ring with Benno and knock him out within 75 seconds. Pick Easy, Medium or Hard first: only your first fight of the day counts. Walk with <b>A / D</b> or the arrow keys: jabs only reach up close, kicks a little further, and swinging from too far away misses. <b>Jump</b> (W or ↑) over his kicks, kick in mid-air for a <i>flying kick</i> that smashes his guard, or jump right over him for a <i>cross-up</i>: he needs a moment to turn around. Careful, he can answer jumps with an uppercut. <b>Jab</b> (J or 1) is quick. Tap it again right as a punch lands to chain a <i>combo</i>: twice for jab-cross, three times adds a hook, four times finishes with an uppercut that knocks him back and breaks his guard. <b>Kick</b> (K or 2) hits harder and breaks his guard. Hold <b>Block</b> (L or 3) against punches and <b>Dodge</b> (Space or 4) kicks and uppercuts: dodge late for a <i>perfect dodge</i>. Every move costs stamina (yellow bar). Hits, counters and perfect dodges fill your <b>Super</b> (purple bar, S or 5), a punch that smashes through everything.<br><br>A yellow <b>!</b> means a punch, red a kick. When Benno gets angry he speeds up, fakes attacks and throws uppercuts (purple <b>!</b>). He also learns: block too much and he kicks more, dodge too early and he fakes you out. He has a different fighting style every day.</div><div class="dl" style="text-align:center">Difficulty</div><div id="x-diff"></div><div class="row xgo"><button class="cbtn go" type="button" data-start="fight">Fight Benno</button><a class="cbtn" href="#duel">Fight a friend online</a></div></div>
     <div id="pl-fight" hidden>
       <div class="hud"><span>You<b id="x-hp" style="color:var(--red)">100</b></span><span>Time<b id="x-time">75</b></span><span>Benno<b id="x-bhp">130</b></span></div>
       <p class="xstyle"><b id="x-style"></b> <span id="x-tip"></span></p>
       <canvas class="dcv short" id="x-cv" aria-label="Fight Benno ring"></canvas>
       <div class="xmove"><button class="cbtn" type="button" data-mv="back">◀ Left<small>A · ←</small></button><button class="cbtn" type="button" data-mv="fwd">Right ▶<small>D · →</small></button></div>
-      <div class="mbtns x5" id="x-btns"><button class="cbtn" type="button" data-mv="jab">Jab<small>J · 1</small></button><button class="cbtn" type="button" data-mv="kick">Kick<small>K · 2</small></button><button class="cbtn" type="button" data-mv="block">Block<small>hold L · 3</small></button><button class="cbtn" type="button" data-mv="dodge">Dodge<small>Space · 4</small></button><button class="cbtn" type="button" data-mv="jump">Jump<small>W · ↑ · 6</small></button><button class="cbtn sup" type="button" data-mv="sup" disabled>Super<small>S · 5</small></button></div>
+      <div class="mbtns x5" id="x-btns"><button class="cbtn" type="button" data-mv="jab">Jab<small>J · 1 · tap again to combo</small></button><button class="cbtn" type="button" data-mv="kick">Kick<small>K · 2</small></button><button class="cbtn" type="button" data-mv="block">Block<small>hold L · 3</small></button><button class="cbtn" type="button" data-mv="dodge">Dodge<small>Space · 4</small></button><button class="cbtn" type="button" data-mv="jump">Jump<small>W · ↑ · 6</small></button><button class="cbtn sup" type="button" data-mv="sup" disabled>Super<small>S · 5</small></button></div>
     </div>
     <div class="dres" id="res-fight" hidden></div>
   </section>
@@ -1507,7 +1507,10 @@ const FPOSE={guard:GUARD,
   windU:{...GUARD,lean:.2,air:-6,nearArm:[-.3,2.4],nearLeg:[.6,1.2],farLeg:[-.5,1.0]},windS:{...GUARD,lean:-.3,farArm:[-.6,1.8],nearArm:[.6,2.2]},
   dodge:{...GUARD,lean:-.5,nearLeg:[.1,.5],farLeg:[-.6,.3]},hit:{lean:-.32,air:0,nearArm:[-.4,.7],farArm:[-.2,.9],nearLeg:[.25,.15],farLeg:[-.35,.2]},
   jump:{...GUARD,lean:.05,nearLeg:[.95,1.7],farLeg:[-.1,1.5]},jkick:{lean:-.25,air:0,nearArm:[-.5,1.1],farArm:[1.1,1.5],nearLeg:[1.7,.05],farLeg:[-.4,1.6]},
+  cross:{...GUARD,lean:.3,farArm:[1.57,.04],nearArm:[.9,2.5],nearLeg:[.5,.25],farLeg:[-.55,.15]},
+  hook:{...GUARD,lean:.24,nearArm:[1.45,1.55],farArm:[.7,2.6],nearLeg:[.4,.3],farLeg:[-.4,.25]},
   walkA:{...GUARD,nearLeg:[.45,.3],farLeg:[-.15,.1]},walkB:{...GUARD,nearLeg:[.05,.1],farLeg:[-.45,.3]}};
+FPOSE.pup=FPOSE.upper;
 const FDIFF={easy:{n:'Easy',hp:100,dmg:.7,rate:1.3,aa:.3,fe:0,ev:.4},medium:{n:'Medium',hp:130,dmg:1,rate:1,aa:1,fe:1,ev:1},hard:{n:'Hard',hp:150,dmg:1.25,rate:.82,aa:1.5,fe:1.6,ev:1.6}};
 let fightDiff='medium';try{fightDiff=FDIFF[ls.get('fightdiff')]?ls.get('fightdiff'):'medium'}catch(e){}
 function diffPick(html){return`<div class="diffpick" role="radiogroup" aria-label="Difficulty">${Object.entries(FDIFF).map(([k,d])=>`<button type="button" class="dbtn" role="radio" data-diff="${k}" aria-checked="${k===fightDiff}">${d.n}<small>${{easy:'Benno has 100 HP, slow, no tricks',medium:'130 HP, the classic fight',hard:'150 HP, faster, hits harder, fakes you out'}[k]}</small></button>`).join('')}</div>`}
@@ -1517,7 +1520,7 @@ let fightKeys=null;
 function startFight(){
   const cv=$('#x-cv'),R=seeded('fight'+PKEY()),ST=FSTYLES[Math.floor(R()*FSTYLES.length)],D=FDIFF[fightDiff]||FDIFF.medium,DK=fightDiff;
   // ranges are in figure units, measured between the two fighters' feet
-  const MV={jab:{su:.09,rc:.3,dmg:4,reach:52,cost:13,kb:6},kick:{su:.24,rc:.48,dmg:9,reach:62,cost:24,kb:13},jkick:{su:.1,rc:.3,dmg:12,reach:60,cost:16,kb:16},sup:{su:.3,rc:.55,dmg:22,reach:56,cost:0,kb:30}};
+  const MV={jab:{su:.09,rc:.3,dmg:4,reach:52,cost:13,kb:6},cross:{su:.08,rc:.3,dmg:4.5,reach:56,cost:15,kb:3},hook:{su:.1,rc:.32,dmg:5.5,reach:56,cost:17,kb:3},pup:{su:.12,rc:.42,dmg:8,reach:56,cost:20,kb:22},kick:{su:.24,rc:.48,dmg:9,reach:62,cost:24,kb:13},jkick:{su:.1,rc:.3,dmg:12,reach:60,cost:16,kb:16},sup:{su:.3,rc:.55,dmg:22,reach:56,cost:0,kb:30}};
   const BM={punch:{dmg:7,reach:52,w:0},bkick:{dmg:12,reach:62,w:.16},upper:{dmg:15,reach:46,w:.22}};
   const BMAX=D.hp,MIN=30,TIME=75;let ARENA=84;
   const p={hp:100,st:'idle',t:0,mv:null,hit:false,block:false,dcd:0,x:-30,y:0,vy:0,air:false,side:-1,f:1,stam:100,meter:0,dir:0,combo:0,best:0},
@@ -1539,7 +1542,15 @@ function startFight(){
       if(Math.abs(b.x)>ARENA){const o=Math.abs(b.x)-ARENA;b.x-=Math.sign(b.x)*o;p.x-=Math.sign(b.x)*o}}
     else p.side=Math.sign(d)};
   // ---- player input ----
+  // punch chain: tap Jab again while a punch is landing (or just after) to follow up
+  const CHAIN={jab:'cross',cross:'hook',hook:'pup'},CNAME={cross:'jab-cross!',hook:'hook!',pup:'uppercut!'};
+  function startChain(){const m=p.q;p.q=null;const M=MV[m];
+    if(m!=='cross'&&b.st==='idle'&&b.gcd<=0&&R()<(.38+ST.block*.6)*D.ev+(m==="pup"?.12:0)){b.guard=.5;b.next=Math.min(b.next,.6)}if(p.stam<M.cost){pop('p','tired!','#cfe0f1');return false}
+    p.stam-=M.cost;p.st='atk';p.mv=m;p.t=0;p.hit=false;g.chain=Math.max(g.chain||0,m==='cross'?2:m==='hook'?3:4);return true}
   function act(m){if(g.done)return;
+    if(m==='jab'&&!p.air){
+      if(p.st==='atk'&&CHAIN[p.mv]&&p.t>=MV[p.mv].su*.5){p.q=CHAIN[p.mv];return}
+      if(p.st==='idle'&&p.chainT>0&&CHAIN[p.lastMv]){p.q=CHAIN[p.lastMv];p.chainT=0;startChain();return}}
     if(m==='jump'){if(p.air||!['idle','rec'].includes(p.st))return;if(p.stam<10){pop('p','tired!','#cfe0f1');return}
       p.stam-=10;p.air=true;p.vy=330;p.y=.01;p.st='idle';p.t=0;g.jumps++;
       if(b.st==='idle'&&b.turn<=0&&dist()<85&&R()<(b.angry?.5:.3)*D.aa){b.mv='upper';b.aa=true;b.st='wind';b.t=0;b.seq=[];b.feint=false}return}
@@ -1569,7 +1580,7 @@ function startFight(){
   hudSet('x-hp',100);hudSet('x-bhp',BMAX);hudSet('x-time',TIME);
   function end(won){if(g.done)return;g.done=true;setBlock(false);setDir(0);g.end={won,t:0};g.slow=1.2;
     const sc=won?Math.max(1,Math.round(p.hp)):0,secs=Math.round(TIME-g.time);
-    const line=`${g.hits} hits, best combo ${p.best}, ${g.counters} counter${g.counters===1?'':'s'}, ${g.dodges} dodge${g.dodges===1?'':'s'} (${g.perfect} perfect), ${g.supers} Super${g.supers===1?'':'s'}, ${g.crosses} cross-up${g.crosses===1?'':'s'}.`;
+    const line=`${g.hits} hits, best combo ${p.best}, ${g.counters} counter${g.counters===1?'':'s'}, ${g.dodges} dodge${g.dodges===1?'':'s'} (${g.perfect} perfect), ${g.supers} Super${g.supers===1?'':'s'}, ${g.crosses} cross-up${g.crosses===1?'':'s'}`+(g.chain>=2?`, longest punch combo: ${['','','jab-cross','jab-cross-hook','jab-cross-hook-uppercut'][g.chain]}.`:'.');
     const on=` on ${D.n}`;if(official()&&stats('fight').day!==DAY)try{ls.set('fightdiff.played',DK)}catch(e){}
     const wrap=t=>`<p>${t}</p>`+crowdHTML({key:'fight_'+DK,score:sc,rows:[['Result','',won?(b.hp<=0?'K.O. win':'Win on points'):(p.hp<=0?'Knocked out':'Lost on points')],['Difficulty','',D.n],['HP left','',`${sc}`],['Hits · best combo','',`${g.hits} · ${p.best}`]],
       bins:{n:11,idx:v=>v<=0?0:1+Math.min(9,Math.floor((v-1)/10)),axis:['Lost','50 HP','100 HP left']},typical:C=>`${Math.round(100*C.v.filter(v=>v>0).length/C.v.length)}%`,typUnit:`beat him on ${D.n}`,
@@ -1577,20 +1588,20 @@ function startFight(){
     setTimeout(()=>finish('fight',sc,wrap(won?(b.hp<=0?`K.O. in ${secs} seconds against Benno ${ST.name}${on}. ${line}`:`Time's up and you're ahead on points against Benno ${ST.name}${on}. ${line}`)
       :(p.hp<=0?`Benno ${ST.name} knocked you out${on}. He had ${Math.round(b.hp)} HP left. ${line}`:`Time's up: Benno ${ST.name} won on points${on}, ${Math.round(b.hp)} to ${Math.round(p.hp)}. ${line}`))),2400)}
   // ---- player hit lands ----
-  function land(){const M=MV[p.mv],d=dist(),isK=p.mv==='kick'||p.mv==='jkick';p.hit=true;
-    if(d>M.reach){pop('p','miss','#cfe0f1');p.t-=.15;return}
+  function land(){const M=MV[p.mv],d=dist(),isK=p.mv==='kick'||p.mv==='jkick'||p.mv==='pup';p.hit=true;
+    if(d>M.reach){pop('p','miss','#cfe0f1');p.t-=.15;p.q=null;return}
     const bonus=1+Math.min(.3,.06*p.combo),hx=b.x;let dm=M.dmg*bonus,ok=true;
     if(p.mv!=='sup'&&b.st==='idle'&&b.turn<=0&&b.guard<=0&&Math.abs(b.x+p.f*16)<ARENA&&R()<ST.evade*D.ev){b.x+=p.f*16;pop('b','slipped!','#cfe0f1');p.t-=.12;return}
     if(b.turn>0&&p.mv!=='sup'){hurtB(dm*1.3,'cross-up hit!','#7ee08f');b.guard=0}
     else if(p.mv==='sup'){hurtB(dm,'SUPER!','#c78bff');b.guard=0;b.st='stun';b.t=-.5;b.seq=[];g.shake=.45;spark(hx,0,26,'#c78bff')}
-    else if(b.guard>0&&b.st!=='stun'){if(isK){hurtB(dm*(p.mv==='jkick'?.9:.6),p.mv==='jkick'?'overhead!':'guard broken!');b.guard=0;b.st='stun';b.t=.15;b.seq=[];b.run=0;b.gcd=3;g.shake=.15}
+    else if(b.guard>0&&b.st!=='stun'){if(isK){hurtB(dm*(p.mv==='jkick'?.9:.6),p.mv==='jkick'?'overhead!':p.mv==='pup'?'uppercut through the guard!':'guard broken!');b.guard=0;b.st='stun';b.t=.15;b.seq=[];b.run=0;b.gcd=3;g.shake=.15}
       else{pop('p','parried!','#ff3b30');p.st='stun';p.t=0;p.combo=0;b.next=Math.min(b.next,.2);ok=false}}
     else if(b.st==='wind'){if(isK){hurtB(dm,'interrupted!');b.st='stun';b.t=0;b.seq=[];b.run=0}else hurtB(dm*.5,'')}
     else if(b.st==='rec'){hurtB(dm*1.6,'counter!','#7ee08f');g.counters++;p.meter+=13}
     else if(b.armor>0&&p.mv==='jab'){hurtB(dm*.4,'shrugged it off','#cfe0f1');b.next=Math.min(b.next,.05)}
-    else{hurtB(dm,p.mv==='jkick'?'flying kick!':p.mv==='kick'?'kick!':'');b.run++;if(b.st==='idle'&&(b.run>=2||R()<ST.block*.4)){b.run=0;
+    else{hurtB(dm,p.mv==='jkick'?'flying kick!':p.mv==='kick'?'kick!':CNAME[p.mv]||'');if(p.mv==="pup"){b.st="stun";b.t=.12;b.seq=[];b.run=0;g.shake=Math.max(g.shake,.2);spark(b.x,0,16,'#ffd54d')}b.run++;if(b.st==='idle'&&(b.run>=2||R()<ST.block*.4)){b.run=0;
       if(b.gcd<=0&&R()<.4+ST.block*.6){b.guard=.7+R()*.4;b.next=Math.min(b.next,b.guard+.1)}else{b.next=0;b.armor=.6;pop('b','fights back!','#ff7a45')}}}
-    if(ok){g.hits++;p.combo++;p.best=Math.max(p.best,p.combo);p.meter=Math.min(100,p.meter+12);b.x+=p.f*M.kb;spark(hx,0,p.mv==='jab'?6:12,'#ffd54d');if(isK)g.shake=Math.max(g.shake,.12);
+    if(ok){g.hits++;p.combo++;p.best=Math.max(p.best,p.combo);p.meter=Math.min(100,p.meter+12);b.x+=p.f*M.kb;spark(hx,0,p.mv==='jab'||p.mv==='cross'?6:12,'#ffd54d');if(isK)g.shake=Math.max(g.shake,.12);
       if(p.combo>=3)pop('p',`${p.combo} hit combo!`,'#ffd54d')}}
   // ---- Benno strike ----
   function strike(){const B=BM[b.mv],d=dist();b.st='strike';b.t=0;b.run=0;
@@ -1619,7 +1630,8 @@ function startFight(){
         if(p.y<=0){p.y=0;p.vy=0;p.air=false;if(p.st==='atk'&&p.mv==='jkick'){p.st='idle';p.t=0}
           const ns=Math.sign(p.x-b.x)||p.side;if(ns!==p.side){p.side=ns;g.crosses++;if(b.st!=='stun'){b.turn=.45;b.guard=0;if(b.st==='wind'){b.st='idle';b.seq=[];b.mv=null}}pop('p','cross-up!','#7ee08f');p.meter=Math.min(100,p.meter+10)}}}
       else if(p.st==='idle'&&p.dir&&!p.block)p.x+=p.dir*66*dt;else if(p.st==='idle'&&p.dir)p.x+=p.dir*32*dt;
-      if(p.st==='atk'){const M=MV[p.mv];if(!p.hit&&p.t>=M.su)land();if(p.t>=M.su+M.rc){p.st='idle';p.t=0}}
+      p.chainT=Math.max(0,(p.chainT||0)-dt);
+      if(p.st==='atk'){const M=MV[p.mv];if(!p.hit&&p.t>=M.su)land();if(p.st==='atk'&&p.q&&p.hit&&p.t>=M.su+.06){if(!startChain()){p.st='idle';p.t=0}}else if(p.st==='atk'&&p.t>=M.su+M.rc){p.lastMv=p.mv;p.chainT=CHAIN[p.mv]?.3:0;p.st='idle';p.t=0}}
       else if(p.st==='dodge'){p.x-=p.f*70*dt*(p.t<.25?1:0);if(p.t>=.42){p.st='idle';p.t=0}}
       else if(p.st==='stun'){if(p.t>=.38){p.st='idle';p.t=0}}
       // Benno
