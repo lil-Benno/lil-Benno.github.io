@@ -284,9 +284,16 @@ button.fcat{cursor:pointer}button.fcat:hover{transform:translateY(-2px);box-shad
 .fxcmp th{font:700 13px Inter,sans-serif;color:var(--soft);text-align:left;padding:0 4px 6px;border-bottom:2px solid #e3e8ee}.fxcmp th:first-child{width:24%}
 .fxbd.fxcmp td.fc2{font-weight:800;white-space:nowrap;text-align:left}.fxcmp td.fc2 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
 .fxbd.fxcmp td.ff2{text-align:left;color:var(--ink)}.fxcmp td.ff2 span{display:block;font-weight:600}.fxcmp td.ff2 small{display:block;color:var(--soft);font-size:13px}
-.fxcmp td.fp2{text-align:right;font-weight:900;font-variant-numeric:tabular-nums;padding-right:12px}.fxcmp tr.same td{background:#e8f6ec}
+.fxcmp td.fp2{text-align:right;font-weight:900;font-variant-numeric:tabular-nums;padding-right:12px}
+.fxbd.fxcmp{border-collapse:separate;border-spacing:0}.fxcmp th.me,.fxcmp th.bt{padding-bottom:8px}
+.fhd{display:inline-block;padding:4px 12px;border-radius:999px;font:800 13px Inter,sans-serif}.fhd.me{background:#005ca9;color:#fff}.fhd.bt{background:#2f9e55;color:#fff}
+.fxcmp td.me{background:#eef4fb}.fxcmp td.bt{background:#e9f6ee}.fxcmp td.ff2.me,.fxcmp td.ff2.bt{padding-left:12px}
+.fxcmp td.ff2.bt,.fxcmp th.bt{border-left:10px solid #fff}.fxcmp td.ff2.bt{color:#1f5e35}
+.fxcmp td.fp2.bt{color:#2f9e55}.fxcmp td.fp2.hi{color:#2f9e55}.fxcmp td.fp2.mid{color:#c58f00}.fxcmp td.fp2.lo{color:var(--red)}
+.fxcmp .fok{font-style:normal;color:#2f9e55;font-weight:900}
+.fxcmp tr.tot td.me,.fxcmp tr.tot td.bt{border-top:3px solid var(--ink)}.fxcmp tr.tot td.fp2.me{color:#005ca9}
 .fxcmp tr.tot td.fp2{font:900 20px Archivo,sans-serif}
-@media(max-width:560px){.fxcmp{font-size:14px}.fxcmp td.fc2 i{display:none}.fxcmp td.fp2{padding-right:6px}}
+@media(max-width:560px){.fxcmp{font-size:14px}.fxcmp td.fc2 i{display:none}.fxcmp td.fp2{padding-right:6px}.fxcmp td.ff2.me,.fxcmp td.ff2.bt{padding-left:7px}.fxcmp td.ff2.bt,.fxcmp th.bt{border-left-width:5px}.fhd{padding:3px 8px;font-size:12px}}
 .fp.hi{color:#2f9e55}.fp.mid{color:#c58f00}.fp.lo{color:var(--red)}.fcat.new{animation:fpop .5s ease-out}@keyframes fpop{0%{transform:scale(.96);background:#fff6c9}100%{transform:none}}
 .grid3{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:980px;margin-inline:auto}@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)!important}}
 </style>
@@ -1487,15 +1494,16 @@ function startFood(){
     if(g.i<6)setTimeout(()=>{g.busy=false;card();draw()},850);else{g.done=true;setTimeout(end,1100)}};
   function end(){const tot=g.picks.reduce((s,p,ci)=>s+fPts(ids[p],ci),0),B=fBest(ids);
     const bestFor=[];ids.forEach((fi,a)=>bestFor[B.arr[a]]=fi);
-    const cell=(fi,ci)=>`<td class="ff2"><span>${FOODS[fi][1]} ${FOODS[fi][0]}</span><small>${fVal(fi,ci)}</small></td><td class="fp2">${fPts(fi,ci)}</td>`;
-    const table=`<table class="fxbd fxcmp"><thead><tr><th>Category</th><th colspan="2">Your picks</th><th colspan="2">Best possible</th></tr></thead><tbody>${FCATS.map(([k,n,u,col],ci)=>{const mine=ids[g.picks[ci]],best=bestFor[ci];
-      return`<tr class="${mine===best?'same':''}"><td class="fc2"><i style="background:${col}"></i>${n}</td>${cell(mine,ci)}${cell(best,ci)}</tr>`}).join('')}
-      <tr class="tot"><td>Total</td><td></td><td class="fp2">${tot}</td><td></td><td class="fp2">${B.best}</td></tr></tbody></table>`;
+    const lvl=v=>v>=70?'hi':v>=40?'mid':'lo';
+    const cell=(fi,ci,side,ok)=>`<td class="ff2 ${side}"><span>${FOODS[fi][1]} ${FOODS[fi][0]}${ok?' <em class="fok">✓</em>':''}</span><small>${fVal(fi,ci)}</small></td><td class="fp2 ${side} ${side==='me'?lvl(fPts(fi,ci)):''}">${fPts(fi,ci)}</td>`;
+    const table=`<table class="fxbd fxcmp"><thead><tr><th>Category</th><th colspan="2" class="me"><span class="fhd me">Your picks</span></th><th colspan="2" class="bt"><span class="fhd bt">Best possible</span></th></tr></thead><tbody>${FCATS.map(([k,n,u,col],ci)=>{const mine=ids[g.picks[ci]],best=bestFor[ci];
+      return`<tr><td class="fc2"><i style="background:${col}"></i>${n}</td>${cell(mine,ci,'me',mine===best)}${cell(best,ci,'bt')}</tr>`}).join('')}
+      <tr class="tot"><td>Total</td><td class="me"></td><td class="fp2 me">${tot}</td><td class="bt"></td><td class="fp2 bt">${B.best}</td></tr></tbody></table>`;
     // simulated players: they know roughly how each food ranks, not exactly, and don't know which food comes next either
     const P=ids.map(fi=>FCATS.map((_,ci)=>fPts(fi,ci)));
     const gen=Rg=>{const sd=28*Math.exp(.45*crowdGauss(Rg)),free=[0,1,2,3,4,5];let s=0;
       for(let a=0;a<6;a++){let bi=0,bv=-1e9;for(let j=0;j<free.length;j++){const v=P[a][free[j]]+sd*crowdGauss(Rg);if(v>bv){bv=v;bi=j}}s+=P[a][free[bi]];free.splice(bi,1)}return s};
-    finish('food',tot,`<p>${tot===B.best?'Perfect: that is the best possible score with these six foods!':`You scored <b>${tot}</b> of the best possible <b>${B.best}</b> with these six foods. Rows in green match the best picks.`}</p>`+table+
+    finish('food',tot,`<p>${tot===B.best?'Perfect: that is the best possible score with these six foods!':`You scored <b>${tot}</b> of the best possible <b>${B.best}</b> with these six foods. A ✓ means your pick matches the best one.`}</p>`+table+
       crowdHTML({key:'food'+PKEY(),gen,score:tot,bins:{n:12,idx:v=>Math.min(11,Math.floor(v/50)),axis:['0','300','600 pts']},typUnit:'points',
         note:'who know roughly, but not exactly, how much protein, sugar, salt and so on each food has, and who, like you, don\u2019t know which food comes next. Food values are typical amounts per 100 g, based on USDA FoodData Central and common product labels.'}))}
   card();draw();
