@@ -369,7 +369,7 @@ button.fcat{cursor:pointer}button.fcat:hover{transform:translateY(-2px);box-shad
 
   <section class="dgame" id="g-food" hidden>
     <div class="gtitle"><a class="back" href="#">← All games</a><br><span class="badge">Daily game</span><h1>Foodrankle</h1><p class="sub" data-sub></p></div>
-    <div class="intro" id="in-food"><div class="card how"><b>How to play:</b> You get six foods, one at a time, and you never know which food comes next. Put each one into one of six categories: <b>Protein, Calories, Sugar, Fat, Fiber</b> or <b>Salt</b>. Every category can only be used once. A food scores more the more it has of that category compared with the other 82 foods in the game, per 100 g: chicken breast is great for Protein, honey for Sugar, soy sauce for Salt. Up to 100 points per food, 600 in total.</div><button class="cbtn go" type="button" data-start="food">Play</button></div>
+    <div class="intro" id="in-food"><div class="card how"><b>How to play:</b> You get seven foods, one at a time, and you never know which food comes next. Put each one into one of seven categories: <b>Protein, Calories, Sugar, Fat, Fiber, Salt</b> or <b>Vitamins</b>. Every category can only be used once. A food scores more the more it has of that category compared with the other 82 foods in the game, per 100 g: chicken breast is great for Protein, honey for Sugar, soy sauce for Salt, spinach for Vitamins. Up to 100 points per food, 700 in total.</div><button class="cbtn go" type="button" data-start="food">Play</button></div>
     <div id="pl-food" hidden>
       <div class="hud"><span>Points<b id="f2-pts">0</b></span></div>
       <div class="fcard" id="f2-card"><span class="fstep" id="f2-step"></span><div class="femo" id="f2-emo" aria-hidden="true"></div><div class="fname" id="f2-name"></div><span class="fsub">per 100 g</span></div>
@@ -610,7 +610,7 @@ const ls={get(k){try{return JSON.parse(localStorage.getItem('lilbenno.'+k)||'nul
 const GAMES={
   catch:{name:'Catch Benno',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`${v} points catching Benno in 30 seconds`},
   fix:{name:'Fix the pranks',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`scored ${v} of 1200 points`},
-  food:{name:'Foodrankle',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`${v} of 600 points`},
+  food:{name:'Foodrankle',unit:v=>`${v} pts`,better:(a,b)=>a>b,share:v=>`${v} of 700 points`},
   fight:{name:'Fight Benno',unit:v=>v?`${v} HP`:'K.O.',better:(a,b)=>a>b,share:v=>(v?`beat Benno with ${v} HP left`:'got knocked out by Benno')+` on ${(FDIFF[ls.get('fightdiff.played')]||FDIFF[fightDiff]).n}`},
 };
 const stats=g=>ls.get('daily.'+g)||{last:0,streak:0,best:null,day:0,score:null};
@@ -1473,50 +1473,53 @@ const FOODS=[
  ['Butter','🧈',.9,717,.1,81,0,1.6],['Olive oil','🫒',0,884,0,100,0,0],['Honey','🍯',.3,304,82,0,.2,.01],['Milk chocolate','🍫',7.6,535,52,30,3.4,.2],
  ['Dark chocolate','🍫',7.8,598,24,43,11,.05],['Chocolate spread','🍫',6.3,539,56,31,3.4,.1],['Gummy bears','🐻',6.9,343,46,.1,0,.05],['Glazed donut','🍩',5,421,22,23,1.2,.8],
  ['Vanilla ice cream','🍨',3.5,207,21,11,.7,.2],['Cola','🥤',0,42,10.6,0,0,.01],['Orange juice','🧃',.7,45,8.4,.2,.2,0]];
-const FCATS=[['protein','Protein','g','#2fa84f'],['kcal','Calories','kcal','#ff6a2b'],['sugar','Sugar','g','#ff6fb5'],['fat','Fat','g','#ffb300'],['fiber','Fiber','g','#8a5a2b'],['salt','Salt','g','#005ca9']];
+// Vitamins: how much of the daily needs for 11 vitamins (A, C, D, E, K, B1, B2, B3, B6, folate, B12) 100 g covers, added up, each vitamin counted up to 100%. Rough typical values.
+const FVIT={"Chicken breast": 145, "Salmon": 300, "Tuna (canned)": 235, "Beef steak": 185, "Boiled egg": 140, "Bacon": 160, "Salami": 135, "Ham": 125, "Beef jerky": 100, "Sardines": 220, "Parmesan": 100, "Cheddar": 95, "Mozzarella": 100, "Feta": 175, "Cottage cheese": 35, "Greek yogurt": 50, "Whole milk": 50, "Tofu": 20, "Edamame": 140, "Lentils": 75, "Chickpeas": 65, "Black beans": 55, "Hummus": 45, "Peanut butter": 190, "Almonds": 215, "Pumpkin seeds": 55, "Sunflower seeds": 385, "Chia seeds": 105, "Dried coconut": 20, "Oats": 90, "Wholemeal bread": 80, "White bread": 60, "Croissant": 80, "Pasta (cooked)": 30, "White rice (cooked)": 10, "Quinoa (cooked)": 40, "Cornflakes": 400, "Popcorn (plain)": 30, "Pretzels": 60, "Potato chips": 110, "French fries": 50, "Boiled potato": 40, "Sweet potato": 145, "Cheese pizza": 100, "Hamburger": 95, "Instant noodles": 130, "Banana": 40, "Apple": 8, "Orange": 75, "Strawberries": 75, "Grapes": 20, "Mango": 65, "Raspberries": 45, "Watermelon": 12, "Kiwi": 150, "Pear": 10, "Avocado": 115, "Dates": 25, "Raisins": 20, "Broccoli": 210, "Spinach": 272, "Carrot": 125, "Tomato": 27, "Cucumber": 17, "Sweet corn": 37, "Green peas": 83, "Mushrooms": 85, "Green olives": 28, "Pickles": 42, "Soy sauce": 40, "Ketchup": 18, "Mayonnaise": 120, "Butter": 95, "Olive oil": 145, "Honey": 2, "Milk chocolate": 36, "Dark chocolate": 17, "Chocolate spread": 40, "Gummy bears": 0, "Glazed donut": 65, "Vanilla ice cream": 38, "Cola": 0, "Orange juice": 69};
+FOODS.forEach(f=>f.push(FVIT[f[0]]??0));
+const FCATS=[['protein','Protein','g','#2fa84f'],['kcal','Calories','kcal','#ff6a2b'],['sugar','Sugar','g','#ff6fb5'],['fat','Fat','g','#ffb300'],['fiber','Fiber','g','#8a5a2b'],['salt','Salt','g','#005ca9'],['vit','Vitamins','%','#8a5cd6']];
 // rank of every food in every category (1 = most); points = share of the other foods it beats (100 for the top food, 0 when it has the least)
 const FRANK=FCATS.map((_,ci)=>{const v=FOODS.map(f=>f[2+ci]);return v.map(x=>1+v.filter(y=>y>x).length)});
 const FBELOW=FCATS.map((_,ci)=>{const v=FOODS.map(f=>f[2+ci]);return v.map(x=>v.filter(y=>y<x).length)});
 const fPts=(fi,ci)=>Math.round(100*FBELOW[ci][fi]/(FOODS.length-1));
-const fVal=(fi,ci)=>{const x=FOODS[fi][2+ci];return(ci===1?Math.round(x):x>=10?Math.round(x):x>0&&x<.1?+x.toFixed(2):+x.toFixed(1))+' '+FCATS[ci][2]};
-function fBest(ids){let best=-1,arr=null;const perm=(a,used,acc,sum)=>{if(a===ids.length){if(sum>best){best=sum;arr=acc.slice()}return}
-  for(let c=0;c<FCATS.length;c++)if(!used[c]){used[c]=1;acc.push(c);perm(a+1,used,acc,sum+fPts(ids[a],c));acc.pop();used[c]=0}};perm(0,[],[],0);return{best,arr}}
-function foodIds(){const R=seeded('food'+PKEY()),pool=FOODS.map((_,i)=>i),ids=[];while(ids.length<6)ids.push(pool.splice(Math.floor(R()*pool.length),1)[0]);return ids}
-function foodSentence(tot,best){return tot===best?'Perfect: that is the best possible score with these six foods!':`You scored <b>${tot}</b> of the best possible <b>${best}</b> with these six foods. A ✓ means your pick matches the best one.`}
-function foodTable(ids,picks){// picks[ci] = index into ids
-  const B=fBest(ids),tot=picks.reduce((s,p,ci)=>s+fPts(ids[p],ci),0),bestFor=[];ids.forEach((fi,a)=>bestFor[B.arr[a]]=fi);
+const fVal=(fi,ci)=>{const x=FOODS[fi][2+ci];if(ci===6)return Math.round(x)+'% of daily needs';return(ci===1||ci===6?Math.round(x):x>=10?Math.round(x):x>0&&x<.1?+x.toFixed(2):+x.toFixed(1))+' '+FCATS[ci][2]};
+function fBest(ids,cis=FCATS.map((_,i)=>i)){let best=-1,arr=null;const perm=(a,used,acc,sum)=>{if(a===ids.length){if(sum>best){best=sum;arr=acc.slice()}return}
+  for(const c of cis)if(!used[c]){used[c]=1;acc.push(c);perm(a+1,used,acc,sum+fPts(ids[a],c));acc.pop();used[c]=0}};perm(0,[],[],0);return{best,arr}}
+function foodIds(){const R=seeded('food'+PKEY()),pool=FOODS.map((_,i)=>i),ids=[];while(ids.length<FCATS.length)ids.push(pool.splice(Math.floor(R()*pool.length),1)[0]);return ids}
+function foodSentence(tot,best){return tot===best?'Perfect: that is the best possible score with these foods!':`You scored <b>${tot}</b> of the best possible <b>${best}</b> with these foods. A ✓ means your pick matches the best one.`}
+function foodTable(ids,picks,cis=FCATS.map((_,i)=>i)){// picks[ci] = index into ids, for the categories in cis
+  const B=fBest(ids,cis),tot=cis.reduce((s,ci)=>s+fPts(ids[picks[ci]],ci),0),bestFor=[];ids.forEach((fi,a)=>bestFor[B.arr[a]]=fi);
   const lvl=v=>v>=70?'hi':v>=40?'mid':'lo';
   const cell=(fi,ci,side,ok)=>`<td class="ff2 ${side}"><span>${FOODS[fi][1]} ${FOODS[fi][0]}${ok?' <em class="fok">✓</em>':''}</span><small>${fVal(fi,ci)}</small></td><td class="fp2 ${side} ${side==='me'?lvl(fPts(fi,ci)):''}">${fPts(fi,ci)}</td>`;
-  const html=`<table class="fxbd fxcmp"><thead><tr><th>Category</th><th colspan="2" class="me"><span class="fhd me">Your picks</span></th><th colspan="2" class="bt"><span class="fhd bt">Best possible</span></th></tr></thead><tbody>${FCATS.map(([k,n,u,col],ci)=>{const mine=ids[picks[ci]],best=bestFor[ci];
+  const html=`<table class="fxbd fxcmp"><thead><tr><th>Category</th><th colspan="2" class="me"><span class="fhd me">Your picks</span></th><th colspan="2" class="bt"><span class="fhd bt">Best possible</span></th></tr></thead><tbody>${cis.map(ci=>{const[k,n,u,col]=FCATS[ci];const mine=ids[picks[ci]],best=bestFor[ci];
       return`<tr><td class="fc2"><i style="background:${col}"></i>${n}</td>${cell(mine,ci,'me',mine===best)}${cell(best,ci,'bt')}</tr>`}).join('')}
       <tr class="tot"><td>Total</td><td class="me"></td><td class="fp2 me">${tot}</td><td class="bt"></td><td class="fp2 bt">${B.best}</td></tr></tbody></table>`;
   return{html,tot,best:B.best}}
 function foodUpgrade(extra){if(!extra||extra.includes('fxcmp'))return extra;try{
-  const ids=foodIds(),picks=[];
-  for(const[k,n]of FCATS){const m=new RegExp('<tr><td>'+n+'</td><td>([^<]*?) · [^<]*</td>').exec(extra);if(!m)return extra;
-    const name=m[1].replace(/^\S+\s/,''),a=ids.findIndex(fi=>FOODS[fi][0]===name);if(a<0)return extra;picks.push(a)}
-  const T=foodTable(ids,picks),k=extra.indexOf('</table>');if(k<0)return extra;
+  const cis=[0,1,2,3,4,5],ids=foodIds().slice(0,6),picks=[];
+  for(const ci of cis){const n=FCATS[ci][1];const m=new RegExp('<tr><td>'+n+'</td><td>([^<]*?) · [^<]*</td>').exec(extra);if(!m)return extra;
+    const name=m[1].replace(/^\S+\s/,''),a=ids.findIndex(fi=>FOODS[fi][0]===name);if(a<0)return extra;picks[ci]=a}
+  const T=foodTable(ids,picks,cis),k=extra.indexOf('</table>');if(k<0)return extra;
   return`<p>${foodSentence(T.tot,T.best)}</p>`+T.html+'<div class="fxres">'+extra.slice(k+8)}catch(e){return extra}}
 function startFood(){
   const ids=foodIds();
-  const g={i:0,picks:Array(6).fill(null),busy:false,done:false},box=$('#f2-cats');
-  const card=()=>{const f=FOODS[ids[g.i]];$('#f2-emo').textContent=f[1];$('#f2-name').textContent=f[0];$('#f2-step').textContent=`Food ${g.i+1} of 6`;
+  const g={i:0,picks:Array(FCATS.length).fill(null),busy:false,done:false},box=$('#f2-cats');
+  const card=()=>{const f=FOODS[ids[g.i]];$('#f2-emo').textContent=f[1];$('#f2-name').textContent=f[0];$('#f2-step').textContent=`Food ${g.i+1} of ${FCATS.length}`;
     const c=$('#f2-card');c.classList.remove('in');void c.offsetWidth;c.classList.add('in')};
   const draw=()=>{box.innerHTML=FCATS.map(([k,n,u,col],ci)=>{const p=g.picks[ci];
     if(p==null)return`<button type="button" class="fcat" data-c="${ci}"><i style="background:${col}"></i><span class="fn">${n}</span><span class="fh">Pick</span></button>`;
     const fi=ids[p],pts=fPts(fi,ci);return`<div class="fcat done${p===g.i-1&&g.busy?' new':''}"><i style="background:${col}"></i><span class="fn">${n}</span><span class="ff">${FOODS[fi][1]} ${FOODS[fi][0]}</span><span class="fv">${fVal(fi,ci)} · #${FRANK[ci][fi]} of ${FOODS.length}</span><b class="fp ${pts>=70?'hi':pts>=40?'mid':'lo'}">${pts}</b></div>`}).join('');
     $('#f2-pts').textContent=g.picks.reduce((s,p,ci)=>s+(p==null?0:fPts(ids[p],ci)),0)};
   box.onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||g.busy||g.done)return;const ci=+b.dataset.c;g.picks[ci]=g.i;g.i++;g.busy=true;draw();
-    if(g.i<6)setTimeout(()=>{g.busy=false;card();draw()},850);else{g.done=true;setTimeout(end,1100)}};
+    if(g.i<FCATS.length)setTimeout(()=>{g.busy=false;card();draw()},850);else{g.done=true;setTimeout(end,1100)}};
   function end(){const tot=g.picks.reduce((s,p,ci)=>s+fPts(ids[p],ci),0),B=fBest(ids);
     const T=foodTable(ids,g.picks.map((p,ci)=>p)),table=T.html;
     // simulated players: they know roughly how each food ranks, not exactly, and don't know which food comes next either
     const P=ids.map(fi=>FCATS.map((_,ci)=>fPts(fi,ci)));
-    const gen=Rg=>{const sd=28*Math.exp(.45*crowdGauss(Rg)),free=[0,1,2,3,4,5];let s=0;
-      for(let a=0;a<6;a++){let bi=0,bv=-1e9;for(let j=0;j<free.length;j++){const v=P[a][free[j]]+sd*crowdGauss(Rg);if(v>bv){bv=v;bi=j}}s+=P[a][free[bi]];free.splice(bi,1)}return s};
+    const gen=Rg=>{const sd=28*Math.exp(.45*crowdGauss(Rg)),free=FCATS.map((_,i)=>i);let s=0;
+      for(let a=0;a<ids.length;a++){let bi=0,bv=-1e9;for(let j=0;j<free.length;j++){const v=P[a][free[j]]+sd*crowdGauss(Rg);if(v>bv){bv=v;bi=j}}s+=P[a][free[bi]];free.splice(bi,1)}return s};
     finish('food',tot,`<p>${foodSentence(tot,B.best)}</p>`+table+
-      crowdHTML({key:'food'+PKEY(),gen,score:tot,bins:{n:12,idx:v=>Math.min(11,Math.floor(v/50)),axis:['0','300','600 pts']},typUnit:'points',
-        note:'who know roughly, but not exactly, how much protein, sugar, salt and so on each food has, and who, like you, don\u2019t know which food comes next. Food values are typical amounts per 100 g, based on USDA FoodData Central and common product labels.'}))}
+      crowdHTML({key:'food'+PKEY(),gen,score:tot,bins:{n:14,idx:v=>Math.min(13,Math.floor(v/50)),axis:['0','350','700 pts']},typUnit:'points',
+        note:'who know roughly, but not exactly, how much protein, sugar, salt, vitamins and so on each food has, and who, like you, don\u2019t know which food comes next. Food values are typical amounts per 100 g, based on USDA FoodData Central and common product labels.'}))}
   card();draw();
   if(TEST)window.__dfood={g,ids,fPts,FRANK,FOODS};
   return{stop(){g.done=true}}}
