@@ -225,6 +225,12 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 .fxax{display:flex;justify-content:space-between;font-size:12px;color:#5b6573;margin-top:6px}
 .fxnote{font-size:12px!important;color:#5b6573;margin-top:14px!important;line-height:1.45}
 @media(max-width:760px){.sbs{grid-template-columns:1fr;gap:6px;width:100%;margin-left:0}}
+.fflip{display:none}
+@media(max-width:760px){.fflip{display:flex;gap:8px;justify-content:center;margin:6px 0 10px;position:sticky;top:64px;z-index:5}
+ .ffb{font:800 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:3px solid var(--edge);border-radius:999px;background:#fff;color:#0c1117}
+ .ffb[aria-pressed=true]{background:#0c1117;color:#fff}.ffb.fz{margin-left:6px}
+ .sbs[data-show=b] figure:first-child,.sbs[data-show=a] figure:last-child{display:none}
+ .sbs.zoom figure{overflow:auto;max-height:72vh;-webkit-overflow-scrolling:touch;border-radius:12px}.sbs.zoom .spage{width:175%}}
 .opick{display:grid;gap:10px;margin:14px 0 12px;text-align:left}
 .orow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.orow>span{flex:0 0 118px;font-weight:800;font-size:14px;line-height:1.15}.orow>span small{display:block;font-weight:600;color:#5b6573;font-size:12px}
 .ob{min-height:40px;border:2px solid var(--edge);background:#fff;color:var(--ink);border-radius:999px;padding:6px 13px;font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:none}
@@ -355,10 +361,11 @@ button.fcat{cursor:pointer}button.fcat:hover{transform:translateY(-2px);box-shad
 
   <section class="dgame" id="g-fix" hidden>
     <div class="gtitle"><a class="back" href="#">← All games</a><br><span class="badge">Daily game</span><h1>Fix the pranks</h1><p class="sub" data-sub></p></div>
-    <div class="intro" id="in-fix"><div class="card how"><b>How to play:</b> Benno copied today’s page and slipped in 9 tiny changes. Some days it’s the Benno Labs build report (pictures, code, chart, numbers, buttons), other days a Bennopedia article about one of his sporty relatives (text, info box, picture, statistics). The original is on the left, his pranked copy on the right. Click every difference (on either side) as fast as you can. Every difference is worth 100 points, and finding all of them fast earns up to 300 bonus points. A wrong click costs 10 points. Stuck? You get 3 hints that show the rough area, each costs 50 points. Or give up and see what you missed.</div><button class="cbtn go" type="button" data-start="fix">Play</button></div>
+    <div class="intro" id="in-fix"><div class="card how"><b>How to play:</b> Benno copied today’s page and slipped in 9 tiny changes. Some days it’s the Benno Labs build report (pictures, code, chart, numbers, buttons), other days a Bennopedia article about one of his sporty relatives (text, info box, picture, statistics). The original is on the left, his pranked copy on the right. Click every difference (on either side) as fast as you can. Every difference is worth 100 points, and finding all of them fast earns up to 300 bonus points. A wrong click costs 10 points, and misses in a row cost more each time (−20, −30…). Three quick misses pause clicking for 2 seconds. On a phone, flip between the Original and Pranked page with the buttons above it. Stuck? You get 3 hints that show the rough area, each costs 50 points. Or give up and see what you missed.</div><button class="cbtn go" type="button" data-start="fix">Play</button></div>
     <div id="pl-fix" hidden>
-      <div class="hud"><span>Found<b id="f-n">0</b> of <i id="f-tot">9</i></span><span>Time<b id="f-time">0.0</b></span><span>Wrong click<b style="color:var(--red)">−10</b></span><button class="hintb" id="f-hint" type="button">Hint</button><button class="hintb give" id="f-give" type="button">Give up</button></div>
-      <div class="sbs">
+      <div class="hud"><span>Found<b id="f-n">0</b> of <i id="f-tot">9</i></span><span>Time<b id="f-time">0.0</b></span><span>Next miss<b id="f-pen" style="color:var(--red)">−10</b></span><button class="hintb" id="f-hint" type="button">Hint</button><button class="hintb give" id="f-give" type="button">Give up</button></div>
+      <div class="fflip" role="group" aria-label="Which page to show"><button type="button" class="ffb" data-side="a" aria-pressed="false">✓ Original</button><button type="button" class="ffb" data-side="b" aria-pressed="true">Pranked</button><button type="button" class="ffb fz" data-zoom aria-pressed="false">Zoom</button></div>
+      <div class="sbs" data-show="b">
         <figure><figcaption><span class="tg ok">✓ Original</span></figcaption><div class="spage"><div class="svgp" id="f-a-svg" aria-hidden="true"></div><canvas class="scv" id="f-a" aria-label="Original page"></canvas></div></figure>
         <figure><figcaption><span class="tg bad">Pranked by lil Benno</span><canvas id="f-benno" class="fben"></canvas></figcaption><div class="spage"><div class="svgp" id="f-b-svg" aria-hidden="true"></div><canvas class="scv" id="f-b" aria-label="Pranked page"></canvas></div></figure>
       </div>
@@ -898,9 +905,9 @@ function crowdHTML(o){
 
 // ---------- Fix the pranks: points and comparison with an estimated crowd ----------
 const FIXPTS={per:100,bonusMax:300,bonusPerSec:2,hint:50,wrong:10,max:1200};
-function fixPoints(found,secs,hints,wrong,gaveUp){
+function fixPoints(found,secs,hints,wrong,gaveUp,wrongPts=wrong*FIXPTS.wrong){
   const base=found*FIXPTS.per,bonus=gaveUp?0:Math.max(0,Math.round(FIXPTS.bonusMax-FIXPTS.bonusPerSec*secs));
-  return{base,bonus,hintPen:hints*FIXPTS.hint,wrongPen:wrong*FIXPTS.wrong,total:Math.max(0,base+bonus-hints*FIXPTS.hint-wrong*FIXPTS.wrong)}}
+  return{base,bonus,hintPen:hints*FIXPTS.hint,wrongPen:wrongPts,total:Math.max(0,base+bonus-hints*FIXPTS.hint-wrongPts)}}
 // Simulated crowd (no live player data yet). Assumptions from research:
 // ~6-10 s per difference for subtle changes -> median ~95 s for 9; about a third never use hints;
 // a couple of wrong clicks on average; ~7% give up (Wordle-style daily puzzles are solved by most players).
@@ -910,7 +917,8 @@ const FIXCROWD=(()=>{let cache=null;
     const pois=l=>{let k=0,p=1;const L=Math.exp(-l);do{k++;p*=R()}while(p>L);return k-1};
     const pts=[];for(let i=0;i<20000;i++){const z=gauss(),t=95*Math.exp(.42*z);
       const gave=(z>1.4&&R()<.6)||R()<.02,hints=Math.min(3,pois(.9*Math.exp(.6*z))),wrong=pois(2+1.2*Math.max(0,z));
-      const found=gave?3+Math.floor(R()*5):9;pts.push(fixPoints(found,t,hints,wrong,gave).total)}
+      let st=0,wp=0;for(let k=0;k<wrong;k++){st=R()<.35?st+1:1;wp+=Math.min(50,10*st)}
+      const found=gave?3+Math.floor(R()*5):9;pts.push(fixPoints(found,t,hints,wrong,gave,wp).total)}
     pts.sort((a,b)=>a-b);cache={pts,median:pts[pts.length>>1],mean:Math.round(pts.reduce((a,b)=>a+b,0)/pts.length)};return cache}})();
 function fixResultHTML(r,found,secs,hints,wrong,gaveUp){
   const C=FIXCROWD(),n=C.pts.length;let below=0,eq=0;for(const v of C.pts){if(v<r.total)below++;else if(v===r.total)eq++}
@@ -923,7 +931,7 @@ function fixResultHTML(r,found,secs,hints,wrong,gaveUp){
     ${row('Differences found',`${found} × ${FIXPTS.per}`,`${r.base}`)}
     ${row('Speed bonus',gaveUp?'gave up':`${Math.round(secs)} s`,gaveUp?'0':`+${r.bonus}`)}
     ${row('Hints used',`${hints} × −${FIXPTS.hint}`,hints?`−${r.hintPen}`:'0')}
-    ${row('Wrong clicks',`${wrong} × −${FIXPTS.wrong}`,wrong?`−${r.wrongPen}`:'0')}
+    ${row('Wrong clicks',`${wrong}${wrong?' (−10, then more for misses in a row)':''}`,wrong?`−${r.wrongPen}`:'0')}
     <tr class="tot"><td>Total</td><td></td><td>${r.total} pts</td></tr>
   </table>
   <div class="fxkpi"><div><span>Better than</span><b>${better}%</b><span>of players</span></div><div><span>Average result</span><b>${C.mean}</b><span>points</span></div></div>
@@ -1147,7 +1155,6 @@ const PEDIA=(()=>{
     ['tlink','text','A link lost its blue colour',t=>t.link='#202122'],
     ['bold','text','The name in the first line is no longer bold',t=>t.bold=false],
     ['nick','text',`Nickname: "${pp.nicks[0]}" → "${pp.nicks[1]}"`,t=>t.nick=pp.nicks[1]],
-    ['ref','text','Reference [2] became [3]',t=>t.ref='3'],
     ['cyear','text',`Transfer year: ${s.y2} → ${+s.y2+1}`,t=>t.y2=String(+s.y2+1)],
     ['rel','text','"cousin of lil Benno" → "nephew of lil Benno"',t=>t.rel='nephew'],
     ['height','text',`Height: ${s.height} → ${hgt}`,t=>t.height=hgt],
@@ -1161,11 +1168,8 @@ const PEDIA=(()=>{
     ['medal','img','The medal is gone',t=>t.medal=false],
     ['prop','img','His equipment changed colour',t=>t.prop='#ffd54d'],
     ['flag','img','The flag colours are swapped',t=>{const f=t.flag;let k=f.length>=3?(ty==='brazil'||ty==='jamaica'?[0,2]:[0,f.length-1]):[0,1];if(f[k[0]]===f[k[1]])k=[0,1];[f[k[0]],f[k[1]]]=[f[k[1]],f[k[0]]]}],
-    ['search','ui','Search box: "Bennopedia" → "Bennopedla"',t=>t.search='Search Bennopedla'],
     ['logo','ui','The logo turned yellow',t=>t.logo='#ffd54d'],
-    ['ibh','ui','Info box header changed colour',t=>t.ibh='#f6d7b8'],
-    ['uline','ui','The line under the title is missing',t=>t.uline=false],
-    ['edited','ui',`"Last edited" date: ${s.edited} → ${ed2} December`,t=>t.edited=ed2]]}
+    ['ibh','ui','Info box header changed colour',t=>t.ibh='#f6d7b8']]}
   // ---- drawing ----
   function flagDraw(c,ty,f,x,y,w,h,wt0){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
     if(ty==='h3'||ty==='h2'){const wt=wt0||(ty==='h3'?[1,1,1]:[1,1]);const sum=wt.reduce((a,b)=>a+b,0);let yy=y;f.forEach((col,i)=>{const hh=h*wt[i]/sum;c.fillStyle=col;c.fillRect(x,yy,w,hh+.5);yy+=hh})}
@@ -1288,7 +1292,6 @@ function startFix(){
   // pool of pranks: [id, group, description, apply]
   const POOL=[
     ['logo','text','Logo colour: yellow → orange',S=>S.logo='#ff9f2e'],
-    ['nav1','text','Nav "API": capital I swapped for a lowercase l',S=>S.nav[1]='APl'],
     ['build','text',`Build number digits swapped: ${S0.build} → ${swap2(S0.build)}`,S=>S.build=swap2(S0.build)],
     ['status','text','"passed" → "parsed"',S=>S.status='parsed'],
     ['dur','text',`Duration: ${S0.dur} → ${mm}m ${String(ss).split('').reverse().join('')}s`,S=>S.dur=`${mm}m ${String(ss).split('').reverse().join('')}s`],
@@ -1307,7 +1310,6 @@ function startFix(){
     ['pt','chart','One data point moved',S=>S.pts[pi]=S0.pts[pi]>.5?S0.pts[pi]-.2:S0.pts[pi]+.2],
     ['grid','chart','A gridline is missing',S=>S.grid[gi]=0],
     ['xlab','chart','Time label: 12:00 → 13:00',S=>S.xlab='13:00'],
-    ['line','chart','Line colour: blue → purple',S=>S.line='#7a4cc2'],
     ['tog','ui','Dark-mode toggle switched off',S=>S.tog=false],
     ['chk','ui','"Auto-deploy" got unchecked',S=>S.chk=false],
     ['btn','ui','Button text: Deploy → Deplay',S=>S.btn='Deplay']];
@@ -1315,7 +1317,8 @@ function startFix(){
   for(const d of SR.diffs(S0.T,R))POOL.push([d[0],'img',d[1],S=>d[2](S.T)]);
   if(PG){POOL.length=0;for(const d of PG.diffs(S0.P,R))POOL.push([d[0],d[1],d[2],S=>d[3](S.P)])}
   const by=k=>shuffle(POOL.filter(p=>p[1]===k),R),QUOTA=PG?[['img',3],['text',3],['table',2],['ui',1]]:[['img',3],['code',2],['chart',1],['text',2],['ui',1]];
-  const D=QUOTA.flatMap(([k,n])=>by(k).slice(0,n))
+  const EXCL=[['jer','medal']],clash=(a,ids)=>EXCL.some(g=>g.includes(a)&&ids.some(b=>b!==a&&g.includes(b)));
+  const D=QUOTA.flatMap(([k,n])=>{const out=[];for(const p of by(k)){if(out.length>=n)break;if(!clash(p[0],out.map(q=>q[0])))out.push(p)}return out})
     .map(p=>({id:p[0],grp:p[1],txt:p[2],found:false}));
   for(const d of D)POOL.find(p=>p[0]===d.id)[3](S1);
   // ---- drawing (logical 520 x 700), records hit boxes per id ----
@@ -1375,9 +1378,15 @@ function startFix(){
     // footer
     c.fillStyle='#dfe5ec';c.fillRect(0,676,PW,1);c.fillStyle='#4b5563';c.font=`500 11px ${UI}`;seg(c,[['© ','#4b5563'],[S.year,'#4b5563','year'],[' Benno Labs · Privacy · Terms','#4b5563']],18,692)}
   // ---- game state, input ----
-  const g={D,pen:0,wrong:0,t0:performance.now(),done:false,pops:[],hint:null,stopped:false,hints:3,gaveUp:false,sure:0};
+  const g={D,pen:0,wrong:0,wrongPts:0,wstreak:0,wtimes:[],lock:0,t0:performance.now(),done:false,pops:[],hint:null,stopped:false,hints:3,gaveUp:false,sure:0};
   const hb=$('#f-hint'),gb=$('#f-give');
   const hintLabel=()=>{hb.innerHTML=g.hints&&!g.done?`Hint <small>${g.hints} left · −50 pts</small>`:g.done?'Hint':'No hints left';hb.disabled=!g.hints||g.done};
+  {const sbs=$('#pl-fix .sbs');sbs.dataset.show='b';sbs.classList.remove('zoom');
+    document.querySelectorAll('#pl-fix .ffb').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.side==='b'));b.onclick=()=>{
+      if(b.dataset.zoom!=null){const on=!sbs.classList.contains('zoom');sbs.classList.toggle('zoom',on);b.setAttribute('aria-pressed',String(on));return}
+      const figs=sbs.querySelectorAll('figure'),from=figs[sbs.dataset.show==='a'?0:1],to=figs[b.dataset.side==='a'?0:1],sl=from.scrollLeft,st=from.scrollTop;
+      sbs.dataset.show=b.dataset.side;to.scrollLeft=sl;to.scrollTop=st;
+      document.querySelectorAll('#pl-fix .ffb[data-side]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}})}
   hintLabel();gb.textContent='Give up';gb.classList.remove('see');gb.disabled=false;
   $('#f-tot').textContent=N;hudSet('f-n',0);list.innerHTML='';
   const box=d=>{const a=B[0][d.id],b=B[1][d.id];if(!a&&!b)return null;const o=a&&b?[Math.min(a[0],b[0]),Math.min(a[1],b[1]),0,0]:(a||b).slice();
@@ -1400,13 +1409,17 @@ function startFix(){
     for(const cv of[cA,cB]){cv.style.aspectRatio='auto';cv.style.width=W+'px';cv.style.height=(ch+6)+'px'}
     for(const cv of[cA,cB]){const r=cv.getBoundingClientRect(),l=r.left+3,t=r.top+3;cv.style.transform=`translate(${Math.round(l*d)/d-l}px,${Math.round(t*d)/d-t}px)`}}
   crisp();const onRs=()=>crisp();addEventListener('resize',onRs);let crispN=0;
+  const penNext=()=>Math.min(50,10*(g.wstreak+1)),penHud=()=>{const el=$('#f-pen');if(el)el.textContent='−'+penNext()};penHud();
   function click(e){if(g.done)return;const[x,y]=toL(e.currentTarget,e);
+    if(performance.now()<g.lock){g.pops.push({x,y:y-10,l:.6,t:'slow down…',c:'#b07800'});return}
     const hit=g.D.find(d=>{if(d.found)return false;const b=box(d);if(!b)return false;const p=Math.max(6,(22-Math.min(b[2],b[3]))/2);return x>b[0]-p&&x<b[0]+b[2]+p&&y>b[1]-p&&y<b[1]+b[3]+p});
-    if(hit){hit.found=true;g.hint=null;const n=g.D.filter(d=>d.found).length;hudSet('f-n',n);g.pops.push({x,y:y-14,l:.8,t:'found!',c:'#1a8f3c'});
+    if(hit){hit.found=true;g.hint=null;g.wstreak=0;penHud();const n=g.D.filter(d=>d.found).length;hudSet('f-n',n);g.pops.push({x,y:y-14,l:.8,t:'found!',c:'#1a8f3c'});
       addLi(hit,false);
       if(n===N){g.done=true;hintLabel();gb.disabled=true;const secs=(performance.now()-g.t0)/1000;$('#f-time').textContent=secs.toFixed(1);
-        const r=fixPoints(N,secs,3-g.hints,g.wrong,false);g.result=r;setTimeout(()=>finish('fix',r.total,fixResultHTML(r,N,secs,3-g.hints,g.wrong,false)),900)}}
-    else{g.wrong++;g.pops.push({x,y:y-10,l:.7,t:'−10',c:'#ff3b30'})}}
+        const r=fixPoints(N,secs,3-g.hints,g.wrong,false,g.wrongPts);g.result=r;setTimeout(()=>finish('fix',r.total,fixResultHTML(r,N,secs,3-g.hints,g.wrong,false)),900)}}
+    else{const p=penNext();g.wrong++;g.wstreak++;g.wrongPts+=p;penHud();g.pops.push({x,y:y-10,l:.7,t:'−'+p,c:'#ff3b30'});
+      const now=performance.now();g.wtimes=g.wtimes.filter(t=>now-t<2500);g.wtimes.push(now);
+      if(g.wtimes.length>=3){g.lock=now+2000;g.wtimes=[];g.pops.push({x,y:y-36,l:1.6,t:'Too many misses: wait 2 s',c:'#b07800'})}}}
   cA.onpointerdown=click;cB.onpointerdown=click;
   function addLi(d,miss){const li=document.createElement('li');if(miss)li.className='miss';li.innerHTML=`<b>${miss?'Missed · ':''}${{img:'Picture',code:'Code',chart:'Chart',text:'Text',table:'Table',ui:PG?'Layout':'Button'}[d.grp]}</b> ${d.txt}`;list.appendChild(li)}
   hb.onclick=()=>{if(g.done||!g.hints)return;const left=g.D.filter(d=>!d.found);if(!left.length)return;
@@ -1422,7 +1435,7 @@ function startFix(){
     g.done=true;g.gaveUp=true;g.hint=null;const f=g.D.filter(d=>d.found).length;
     const secs=(performance.now()-g.t0)/1000;$('#f-time').textContent=secs.toFixed(1);
     for(const d of g.D)if(!d.found)addLi(d,true);
-    const r=fixPoints(f,secs,3-g.hints,g.wrong,true);g.result=r;
+    const r=fixPoints(f,secs,3-g.hints,g.wrong,true,g.wrongPts);g.result=r;
     finish('fix',r.total,`<p>Gave up after spotting ${f} of ${N}. The ${N-f} you missed are circled in red above.</p>`+fixResultHTML(r,f,secs,3-g.hints,g.wrong,true));
     $('#pl-fix').hidden=false;hintLabel();gb.textContent='Results ↓';gb.classList.add('see')};
   const ring=(c,b,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(b[0]+b[2]/2,b[1]+b[3]/2,b[2]/2+9,b[3]/2+9,0,0,PI*2);c.stroke()};
