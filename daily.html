@@ -394,6 +394,16 @@ button.fcat:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 /* the games grid: 2 x 2 on wide screens, one column on phones */
 .grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;max-width:980px;margin-inline:auto}
 @media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.acct{font:800 14px Inter,sans-serif;min-height:38px;padding:0 14px;border:2px solid var(--edge);border-radius:999px;background:#fff;color:#0c1117;cursor:pointer;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct.in{background:#0c1117;color:#fff}.acct:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#acct{border:0;border-radius:20px;padding:0;max-width:min(460px,calc(100vw - 24px));width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}#acct::backdrop{background:rgba(12,17,23,.55)}
+.acbox{padding:24px 24px 18px;position:relative}.acbox h2{font-size:26px;margin:0 0 10px}.acbox p{margin:0 0 14px}
+.acbox label{display:block;font:800 14px Inter,sans-serif;margin:10px 0 6px}.acbox input{font:600 16px Inter,sans-serif;width:100%;padding:11px 12px;border:3px solid var(--edge);border-radius:12px}
+#ac-form .cbtn{width:100%;margin-top:12px}.acrow{display:flex;gap:8px;align-items:center}.acrow input{flex:1}.acend{justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.acdel{background:#fff;color:var(--red);border-color:var(--red)}.acmsg{min-height:1.4em;font-weight:600;margin-top:10px!important}.acmsg.bad{color:var(--red)}
+.acsmall{font-size:13px;color:var(--soft);border-top:1px solid #e3e8ee;padding-top:12px;margin:16px 0 0!important}
+.acx{position:absolute;right:12px;top:10px;width:40px;height:40px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--soft)}
+@media(max-width:560px){.acct{min-height:34px;padding:0 10px;font-size:13px;max-width:96px}}
 </style>
 </head>
 <body>
@@ -402,6 +412,7 @@ button.fcat:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     <a class="logo" href="#" aria-label="lil Benno Daily Games home"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#3D8BFD"/><path d="M78 30 L74 22 M88 28 L90 19 M96 36 L104 32" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"/><g stroke="#111" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M60 54 Q72 42 84 54"/><polyline points="84,54 86,34"/><polyline points="60,54 44,66 57,78"/><polyline points="57,46 62,80"/><polyline points="62,80 54,98 50,116"/><polyline points="62,80 74,98 79,116"/></g><circle cx="55" cy="34" r="12" fill="#fff" stroke="#111" stroke-width="6"/><circle cx="60" cy="33" r="2.6" fill="#111"/><path d="M56 41.5 Q60 44.5 64.5 41.5" stroke="#111" stroke-width="3" stroke-linecap="round" fill="none"/></svg>lil Benno</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drop">Daily Games <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <a class="home" href="lil-Benno.html">The extension</a>
+    <button class="acct" id="acctBtn" type="button" hidden>Sign in</button>
     <span class="flame" title="Your best current streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1.5-.6-2.5-1.2-3.3C17 9 19 12 19 15a7 7 0 0 1-14 0c0-5 5-7 7-13z" fill="#ff3b30"/></svg><span id="flameN">0</span><span class="sr" style="position:absolute;left:-9999px"> day streak</span></span>
   </div>
   <div class="drop" id="drop" hidden>
@@ -415,6 +426,25 @@ button.fcat:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     </div>
   </div>
 </header>
+<dialog id="acct" aria-labelledby="ac-h">
+  <div class="acbox">
+    <button class="acx" type="button" data-close aria-label="Close">×</button>
+    <h2 id="ac-h">Your lil Benno account</h2>
+    <div id="ac-out">
+      <p>Optional: sign in to keep your scores and streaks on every device. We email you a login link, so there is no password to remember.</p>
+      <form id="ac-form" novalidate><label for="ac-mail">Email</label><input id="ac-mail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button class="cbtn go" id="ac-send" type="submit">Send login link</button></form>
+      <p class="acmsg" id="ac-msg" role="status"></p>
+    </div>
+    <div id="ac-in" hidden>
+      <p>Signed in as <b id="ac-email"></b>. Your daily scores and streaks are saved to your account.</p>
+      <label for="ac-name">Player name</label><div class="acrow"><input id="ac-name" maxlength="20" autocomplete="nickname"><button class="cbtn" id="ac-save" type="button">Save</button></div>
+      <div class="acrow acend"><button class="cbtn" id="ac-out-btn" type="button">Sign out</button><button class="cbtn acdel" id="ac-del" type="button">Delete my account</button></div>
+      <p class="acmsg" id="ac-msg2" role="status"></p>
+    </div>
+    <p class="acsmall">We only store your email address, your player name and your daily scores. You can delete your account and everything in it at any time.</p>
+  </div>
+</dialog>
+
 
 <main>
   <section class="hub" id="hub">
@@ -2053,6 +2083,71 @@ $('#x-diff').innerHTML=diffPick();
 // ---------- look helper: draw Benno in a given outfit ----------
 function withLook(over,fn){const keep={...cfg};Object.assign(cfg,{bodyColor:'#111111',headColor:'#ffffff',eyes:'dot',name:'',thick:3,size:1,pants:'shorts'},over);try{fn()}finally{for(const k in cfg)delete cfg[k];Object.assign(cfg,keep)}}
 
+
+// ---------- optional accounts (Supabase): scores and streaks on every device, real player comparisons ----------
+const SB_URL='https://asnaptponpgsvpflkgyx.supabase.co',SB_KEY="sb_publishable_XWYoA_UXcBSM3p1AzbMlZg_DgaoGygT";
+const ACC={sb:null,user:null,profile:null,delArm:0};
+function accAvailable(){if(TEST&&window.__sbSrc)return true;try{const u=new URL(location.href);return/^https?:$/.test(u.protocol)&&!/(^|\.)claude(usercontent)?\.(ai|com)$/.test(u.hostname)&&!SB_KEY.startsWith('__')}catch(e){return false}}
+function accLoad(){return new Promise((ok,no)=>{if(window.supabase)return ok();const s=document.createElement('script');
+  s.src=TEST&&window.__sbSrc||'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';s.onload=()=>window.supabase?ok():no(new Error('lib'));s.onerror=()=>no(new Error('lib'));document.head.appendChild(s)})}
+const accName=()=>ACC.profile&&ACC.profile.name||(ACC.user&&ACC.user.email||'').split('@')[0]||'Player';
+function accUI(){const b=$('#acctBtn');if(!b)return;b.textContent=ACC.user?accName():'Sign in';b.classList.toggle('in',!!ACC.user);
+  const d=$('#acct');if(!d)return;$('#ac-out').hidden=!!ACC.user;$('#ac-in').hidden=!ACC.user;
+  if(ACC.user){$('#ac-email').textContent=ACC.user.email||'';if(document.activeElement!==$('#ac-name'))$('#ac-name').value=accName();$('#ac-del').textContent='Delete my account';ACC.delArm=0}}
+const accMsg=(id,t,bad)=>{const m=$(id);m.textContent=t||'';m.classList.toggle('bad',!!bad)};
+// official daily results live in 'off.<game>' (day -> score); streaks and bests are rebuilt from them after a sync
+function accRebuild(g){const off=ls.get('off.'+g)||{},days=Object.keys(off).map(Number).sort((a,b)=>a-b);if(!days.length)return;
+  const st=stats(g),max=days[days.length-1];let streak=1;for(let i=days.length-1;i>0&&days[i-1]===days[i]-1;i--)streak++;
+  let best=null;for(const d of days)if(best==null||GAMES[g].better(off[d],best))best=off[d];
+  ls.set('daily.'+g,{last:max,streak,best,day:max===DAY?DAY:st.day===DAY?DAY:max,score:max===DAY?off[max]:st.day===DAY?st.score:off[max]})}
+async function accSync(){const sb=ACC.sb,u=ACC.user;if(!sb||!u)return;
+  try{let{data:p}=await sb.from('profiles').select('name').eq('id',u.id).maybeSingle();
+    if(!p){const nm=String((ls.get('duel.me')||{}).name||(u.email||'').split('@')[0]||'Player').slice(0,20)||'Player';await sb.from('profiles').insert({id:u.id,name:nm});p={name:nm}}
+    ACC.profile=p;accUI();
+    const rows=[];for(const g of ORDER){const off=ls.get('off.'+g)||{},st=stats(g);if(st.day===DAY&&st.score!=null&&off[DAY]==null){off[DAY]=st.score;ls.set('off.'+g,off)}
+      for(const d in off)rows.push({user_id:u.id,game:g,day:+d,score:Math.max(0,Math.min(1500,Math.round(off[d])))})}
+    if(rows.length)await sb.from('results').upsert(rows,{onConflict:'user_id,game,day',ignoreDuplicates:true});
+    const{data:rs}=await sb.from('results').select('game,day,score').eq('user_id',u.id);
+    if(rs)for(const g of ORDER){const off=ls.get('off.'+g)||{},h=hist(g);let ch=false;
+      for(const r of rs)if(r.game===g){if(off[r.day]==null){off[r.day]=r.score;ch=true}if(h[r.day]==null)h[r.day]=r.score}
+      ls.set('hist.'+g,h);if(ch){ls.set('off.'+g,off);accRebuild(g)}}
+    refreshTabs();if(current&&official()&&stats(current).day===DAY&&!$('#res-'+current).hidden)route(location.hash)}catch(e){if(TEST)console.error(e)}}
+function accSave(g,day,score){const off=ls.get('off.'+g)||{};off[day]=score;ls.set('off.'+g,off);
+  if(ACC.sb&&ACC.user)ACC.sb.from('results').upsert({user_id:ACC.user.id,game:g,day,score:Math.max(0,Math.min(1500,Math.round(score)))},{onConflict:'user_id,game,day',ignoreDuplicates:true}).then(()=>{},()=>{})}
+// real numbers once enough people have played that day (scores of signed-in players only)
+async function accCompare(g,score,box){if(!ACC.sb||PLAY.rand)return;try{const{data:r}=await ACC.sb.rpc('score_stats',{g,d:PLAY.day,s:Math.round(score)});
+  if(!r||r.n<20)return;const k=box.querySelectorAll('.fxkpi > div');if(!k.length)return;
+  const better=Math.min(99,Math.max(1,Math.round(100*(r.below+r.equal/2)/r.n)));k[0].querySelector('b').textContent=better+'%';k[0].querySelectorAll('span')[1].textContent=`of ${r.n} players today`;
+  if(k[1]&&g!=='fight')k[1].querySelector('b').textContent=r.mean}catch(e){}}
+async function accInit(){if(!accAvailable())return;const b=$('#acctBtn');b.hidden=false;
+  try{await accLoad()}catch(e){b.hidden=true;return}
+  ACC.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+  ACC.sb.auth.onAuthStateChange((ev,session)=>{const was=ACC.user&&ACC.user.id;ACC.user=session&&session.user||null;if(!ACC.user)ACC.profile=null;accUI();if(ACC.user&&ACC.user.id!==was)setTimeout(accSync,0)});
+  try{const{data}=await ACC.sb.auth.getSession();ACC.user=data&&data.session&&data.session.user||null}catch(e){}
+  if(/[?&](code|error_description)=/.test(location.search)){const err=new URLSearchParams(location.search).get('error_description');history.replaceState(null,'',location.pathname+location.hash);if(err){$('#acct').showModal();accMsg('#ac-msg','That login link did not work ('+err.slice(0,80)+'). Ask for a new one.',true)}}
+  accUI();if(ACC.user)accSync()}
+// dialog
+$('#acctBtn').onclick=()=>{accUI();accMsg('#ac-msg','');accMsg('#ac-msg2','');$('#acct').showModal()};
+$('#acct').addEventListener('click',e=>{if(e.target===$('#acct')||e.target.closest('[data-close]'))$('#acct').close()});
+$('#ac-form').onsubmit=async e=>{e.preventDefault();const em=$('#ac-mail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){accMsg('#ac-msg','Please type a valid email address.',true);return}
+  if(!ACC.sb){accMsg('#ac-msg','Accounts are not available here. Open the lil Benno website to sign in.',true);return}
+  $('#ac-send').disabled=true;accMsg('#ac-msg','Sending…');
+  const{error}=await ACC.sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
+  $('#ac-send').disabled=false;
+  if(error)accMsg('#ac-msg',/rate|seconds/i.test(error.message)?'Please wait a minute before asking for another link.':'Could not send the link: '+error.message,true);
+  else accMsg('#ac-msg',`Check your inbox at ${em} and click the link in the email. You can close this window.`)};
+$('#ac-save').onclick=async()=>{const nm=$('#ac-name').value.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g,'').trim().slice(0,20);
+  if(!nm){accMsg('#ac-msg2','Please type a name.',true);return}const{error}=await ACC.sb.from('profiles').update({name:nm}).eq('id',ACC.user.id);
+  if(error)accMsg('#ac-msg2','Could not save the name.',true);else{ACC.profile={name:nm};const me=ls.get('duel.me')||{};me.name=nm;ls.set('duel.me',me);accUI();accMsg('#ac-msg2','Saved.')}};
+$('#ac-out-btn').onclick=async()=>{await ACC.sb.auth.signOut();ACC.user=null;ACC.profile=null;accUI();accMsg('#ac-msg','You are signed out. Your scores stay on this device.')};
+$('#ac-del').onclick=async()=>{if(!ACC.delArm){ACC.delArm=1;$('#ac-del').textContent='Click again: delete my account and all its scores';return}
+  const{error}=await ACC.sb.rpc('delete_me');if(error){accMsg('#ac-msg2','Could not delete the account. Please try again.',true);return}
+  await ACC.sb.auth.signOut();ACC.user=null;ACC.profile=null;accUI();accMsg('#ac-msg','Your account and its scores were deleted from our server. Scores on this device stay until you clear your browser data.')};
+if(TEST)window.__acc=ACC;
+accInit();
+// hook into the shared result flow: save official rounds, show real numbers when there are enough
+{const fin0=finish;finish=function(g,score,extra){const before=stats(g).day;fin0(g,score,extra);if(official()&&before!==DAY&&stats(g).day===DAY)accSave(g,DAY,score)};
+ const rr0=renderResult;renderResult=function(g,score,...rest){rr0(g,score,...rest);accCompare(g,score,$('#res-'+g))}}
 
 tickNext();route();
 }
